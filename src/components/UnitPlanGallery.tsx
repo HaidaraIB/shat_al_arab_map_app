@@ -135,17 +135,18 @@ export function UnitPlanGallery({ images }: Props) {
                       <>
                         <button
                           type="button"
-                          onClick={goNext}
+                          onClick={goPrev}
                           className="absolute top-1/2 -translate-y-1/2 right-3 z-20 p-2.5 rounded-full bg-slate-900/80 text-white shadow-lg ring-2 ring-white/40 backdrop-blur-sm hover:bg-slate-900 transition-colors"
-                          aria-label="التالي"
+                          aria-label="السابق"
                         >
                           <ChevronRight size={24} strokeWidth={2.5} />
                         </button>
+                        {/* RTL: next is on the left, matching the ArrowLeft key */}
                         <button
                           type="button"
-                          onClick={goPrev}
+                          onClick={goNext}
                           className="absolute top-1/2 -translate-y-1/2 left-3 z-20 p-2.5 rounded-full bg-slate-900/80 text-white shadow-lg ring-2 ring-white/40 backdrop-blur-sm hover:bg-slate-900 transition-colors"
-                          aria-label="السابق"
+                          aria-label="التالي"
                         >
                           <ChevronLeft size={24} strokeWidth={2.5} />
                         </button>

@@ -60,7 +60,7 @@ export function LoadingIndicator({
 
   if (fullScreen) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-100" dir="rtl">
+      <div className="flex min-h-dvh items-center justify-center bg-slate-100" dir="rtl">
         {content}
       </div>
     )

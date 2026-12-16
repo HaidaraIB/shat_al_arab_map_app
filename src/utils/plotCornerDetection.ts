@@ -47,5 +47,7 @@ export function isPlotCornerByGrid(plot: Plot, block: MapBlock | undefined): boo
 }
 
 export function resolvePlotUnitType(plot: Plot, block: MapBlock | undefined): 'ركن' | 'عادي' {
+  const override = plot.meta?.unitTypeOverride
+  if (override === 'ركن' || override === 'عادي') return override
   return isPlotCornerByGrid(plot, block) ? 'ركن' : 'عادي'
 }

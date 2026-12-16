@@ -38,7 +38,8 @@ import {
   subscribePlotStateRealtime,
 } from '../lib/mapRemote'
 import type { PlotStateRow } from '../utils/mapSupabaseSync'
-import { mergePlotStateIntoMap, overlayLivePlotState, stripBookingMeta } from '../utils/mapSupabaseSync'
+import type { UnitBooking } from '../utils/mapSupabaseSync'
+import { applyStatusToPlot, mergePlotStateIntoMap, overlayLivePlotState } from '../utils/mapSupabaseSync'
 
 /** After grid resize, recompute each plot polygon so cell size matches the block quad (fixes stretched/misaligned units). */
 function remapPlotsToBlockGrid(plots: Plot[], blockId: string, quad: Point[], rows: number, cols: number): Plot[] {
@@ -316,7 +317,7 @@ type MapState = {
   setBlockPlotsLabelFontSize: (blockId: string, size: number) => void
   deletePlot: (id: string) => void
   deletePlots: (ids: string[]) => void
-  setPlotsStatus: (ids: string[], status: PlotStatus) => void
+  setPlotsStatus: (ids: string[], status: PlotStatus, booking?: UnitBooking) => void
   updateVertex: (plotId: string, vertexIndex: number, point: Point) => void
   translatePlot: (plotId: string, dx: number, dy: number) => void
 
@@ -708,44 +709,14 @@ export const useMapStore = create<MapState>((set, get) => ({
       }
     }),
 
-  setPlotsStatus: (ids, status) =>
+  setPlotsStatus: (ids, status, booking) =>
     set((s) => {
       const idSet = new Set(ids)
-      const now = new Date().toISOString()
+      const now = new Date()
       return {
         map: {
           ...s.map,
-          plots: s.map.plots.map((p) => {
-            if (!idSet.has(p.id)) return p
-            if (status === 'available') {
-              const meta = stripBookingMeta(p.meta as Record<string, unknown> | undefined)
-              return {
-                ...p,
-                status,
-                meta: Object.keys(meta).length ? meta : undefined,
-              }
-            }
-            if (status === 'reserved') {
-              return {
-                ...p,
-                status,
-                meta: {
-                  ...(p.meta ?? {}),
-                  reservedAt: now,
-                  reservedUntil: undefined,
-                  customerName: undefined,
-                  note: undefined,
-                },
-              }
-            }
-            return {
-              ...p,
-              status,
-              meta: {
-                ...stripBookingMeta(p.meta as Record<string, unknown> | undefined),
-              },
-            }
-          }),
+          plots: s.map.plots.map((p) => (idSet.has(p.id) ? applyStatusToPlot(p, status, booking, now) : p)),
         },
       }
     }),
@@ -1250,7 +1221,8 @@ export async function reloadMapFromServer(mapId?: MapZoneId, preferWorking = fal
     cachedPublicMaps[zoneId] = cloneMap(design)
   }
 
-  if (!design) return
+  // New (admin-created) zone with nothing drawn yet: show an empty canvas, not the previous zone.
+  design ??= withInitializedZIndex(emptyMapData())
 
   const merged = mergeDesignAndPlotStates(design, bundle.plotStates)
 

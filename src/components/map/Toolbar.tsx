@@ -176,7 +176,8 @@ export function Toolbar({
   selectionFontSize = null,
   onSetSelectionFontSize,
 }: Props) {
-  const [expanded, setExpanded] = useState(true)
+  // Start collapsed on phones: the 280px panel would cover most of the map
+  const [expanded, setExpanded] = useState(() => window.matchMedia('(min-width: 768px)').matches)
   const [labelDraft, setLabelDraft] = useState('')
   const [newPlotLabel, setNewPlotLabel] = useState('')
   const [newPlotRow, setNewPlotRow] = useState(1)
@@ -264,7 +265,8 @@ export function Toolbar({
 
   return (
     <>
-      <div className="map-toolbar absolute top-4 bottom-4 start-4 z-20 max-w-[280px]">
+      {/* Phones: top half of the map, full width, so the map stays visible below; md+: side panel */}
+      <div className="map-toolbar absolute top-2 bottom-[45%] start-2 end-2 md:top-4 md:bottom-4 md:start-4 md:end-auto z-20 md:max-w-[280px]">
         <div
           className="h-full overflow-y-scroll overscroll-contain rounded-2xl bg-white/95 shadow-xl border border-slate-200/80 backdrop-blur-md p-3 space-y-3 pointer-events-auto [scrollbar-gutter:stable] [scrollbar-width:thin]"
           onWheel={handleWheelScroll}

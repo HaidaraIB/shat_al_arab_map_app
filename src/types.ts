@@ -33,7 +33,13 @@ export interface Unit {
   employeePrice?: number;
   area?: number;
   unitType?: 'ركن' | 'عادي';
-  category?: 'A' | 'B' | 'C';
+  /** Set only when an admin overrode the auto-detected type for this unit. */
+  unitTypeOverride?: 'ركن' | 'عادي';
+  category?: string;
+  /** Set only when an admin overrode the block-derived category for this unit. */
+  categoryOverride?: string;
+  /** Unit-specific plan images; empty → category defaults. */
+  images?: string[];
   customerName?: string;
   note?: string;
   reservedUntil?: string;

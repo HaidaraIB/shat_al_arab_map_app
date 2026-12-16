@@ -16,6 +16,7 @@ import {
   Settings,
   Bell,
   ChevronLeft,
+  ChevronRight,
   Info,
   Maximize2,
   Minimize2,
@@ -26,24 +27,45 @@ import {
   Trash2,
   Eye,
   EyeOff,
+  Table2,
+  ListChecks,
 } from 'lucide-react';
 import { Unit, UnitStatus, Block } from './types';
 import type { Plot, PlotStatus } from './types/map';
 import { isUnitAvailableForSales, unitStatusDetailAr, unitStatusLabelAr } from './utils/plotStatus';
 import type { MapData } from './types/map';
-import { legacyBlocksFromMapData, enrichMapDataFromCategoryConfigs, applyCategoryConfigsToMap } from './utils/legacyBlocksFromMap';
+import { legacyBlocksFromMapData, enrichMapDataFromCategoryConfigs, applyCategoryTemplates, type TemplateApplyScope } from './utils/legacyBlocksFromMap';
 import { MapCanvas } from './components/map/MapCanvas';
 import { ConfirmDialog } from './components/map/ConfirmDialog';
 import { UnitPlanGallery } from './components/UnitPlanGallery';
 import { getUnitPlanImageUrls } from './utils/unitPlanImages';
-import { resolvePlotUnitType } from './utils/plotCornerDetection';
+import { SALES_ACTION_AR, describeLogDetails } from './utils/salesLogLabels';
 import { LoadingIndicator, LoadingSpinner } from './components/ui/LoadingIndicator';
 import { useToast } from './components/ui/Toast';
 import { useMapStore, bootstrapPublicMap } from './store/mapStore';
-import { MAP_ZONES, getZoneConfig, type MapZoneId } from './config/zones';
+import { getZoneConfig, useZonesStore, type MapZoneId } from './config/zones';
+import { loadZones } from './lib/zonesRemote';
+import { UnitsManager } from './components/admin/UnitsManager';
+import { ZonesManager } from './components/admin/ZonesManager';
+import {
+  cloneZoneSettings,
+  defaultZoneSettings,
+  deriveCategoriesFromMap,
+  fetchZonePublicSettings,
+  fetchZoneSettings,
+  legacyLocalZoneSettings,
+  saveZonePublicSettings,
+  saveZoneSettings,
+  type ZonePublicSettings,
+  type ZoneSettings,
+} from './lib/zoneSettings';
+import { persistPlotChanges, UNIT_COLUMNS, withMeta } from './lib/unitWrites';
+import { applyStatusToPlot } from './utils/mapSupabaseSync';
+import { UnitAdminFields } from './components/admin/UnitAdminFields';
+import { ZoneSettingsPanel } from './components/admin/ZoneSettingsPanel';
 import { useAuth } from './lib/auth';
 import { getSupabase, isSupabaseConfigured } from './lib/supabase';
-import { publishDesignRemote, upsertPlotStateFromPlot, upsertPlotPricesRemote, setPlotStateViewerIsAdmin } from './lib/mapRemote';
+import { setPlotStateViewerIsAdmin } from './lib/mapRemote';
 import { createEmployee, updateEmployee, deleteEmployee } from './lib/employees';
 import type { Database } from './lib/database.types';
 import type { UserRole } from './lib/database.types';
@@ -51,207 +73,39 @@ import type { UserRole } from './lib/database.types';
 type SalesLogRow = Database['public']['Tables']['sales_log']['Row'];
 type ProfileRow = Database['public']['Tables']['profiles']['Row'];
 
-interface CategoryConfig {
-  basePrice: number;
-  baseEmployeePrice: number;
-  baseArea: number;
-  cornerPremium: number;
-  cornerAreaBonus: number;
-}
-
-const DEFAULT_CONFIGS: Record<'A' | 'B' | 'C', CategoryConfig> = {
-  A: { basePrice: 250000000, baseEmployeePrice: 250000000, baseArea: 200, cornerPremium: 15, cornerAreaBonus: 20 },
-  B: { basePrice: 220000000, baseEmployeePrice: 220000000, baseArea: 200, cornerPremium: 15, cornerAreaBonus: 20 },
-  C: { basePrice: 180000000, baseEmployeePrice: 180000000, baseArea: 200, cornerPremium: 15, cornerAreaBonus: 20 },
-};
-
-const CATEGORY_CONFIGS_STORAGE_KEY = 'shat_al_arab_category_configs_v1'
-const LEGACY_CATEGORY_CONFIGS_STORAGE_KEY = CATEGORY_CONFIGS_STORAGE_KEY
-
-function categoryConfigsStorageKey(mapId: MapZoneId): string {
-  return `shat_al_arab_category_configs_${mapId}_v1`
-}
-
-function zonePrefsStorageKey(mapId: MapZoneId): string {
-  return `shat_al_arab_zone_prefs_${mapId}_v1`
-}
-
-type ZonePrefs = {
-  reservationDuration: number
-  manualCollectionRate: number | null
-}
-
-function loadZonePrefs(mapId: MapZoneId): ZonePrefs {
-  if (typeof window === 'undefined') return { reservationDuration: 24, manualCollectionRate: null }
-  try {
-    const raw = window.localStorage.getItem(zonePrefsStorageKey(mapId))
-    if (!raw) return { reservationDuration: 24, manualCollectionRate: null }
-    const p = JSON.parse(raw) as Partial<ZonePrefs>
-    return {
-      reservationDuration: typeof p.reservationDuration === 'number' ? p.reservationDuration : 24,
-      manualCollectionRate: typeof p.manualCollectionRate === 'number' ? p.manualCollectionRate : null,
-    }
-  } catch {
-    return { reservationDuration: 24, manualCollectionRate: null }
-  }
-}
-
-function persistZonePrefs(mapId: MapZoneId, prefs: ZonePrefs): void {
-  if (typeof window === 'undefined') return
-  try {
-    window.localStorage.setItem(zonePrefsStorageKey(mapId), JSON.stringify(prefs))
-  } catch {
-    // ignore quota / private mode
-  }
-}
-
-function cloneCategoryConfigs(c: Record<'A' | 'B' | 'C', CategoryConfig>): Record<'A' | 'B' | 'C', CategoryConfig> {
-  return {
-    A: { ...c.A },
-    B: { ...c.B },
-    C: { ...c.C },
-  }
-}
-
-function parseMetaNum(v: unknown): number | null {
-  if (typeof v === 'number' && Number.isFinite(v)) return v
-  if (typeof v === 'string' && v.trim() !== '') {
-    const n = Number(v)
-    return Number.isFinite(n) ? n : null
-  }
-  return null
-}
-
-/** Reads category cards from the loaded map (plot meta is the source of truth after save). */
-function deriveCategoryConfigsFromMap(map: MapData): Record<'A' | 'B' | 'C', CategoryConfig> {
-  const out = cloneCategoryConfigs(DEFAULT_CONFIGS)
-  for (const cat of ['A', 'B', 'C'] as const) {
-    const catPlots = map.plots.filter((p) => (p.meta as Record<string, unknown> | undefined)?.category === cat)
-    if (catPlots.length === 0) continue
-
-    const normal =
-      catPlots.find((p) => {
-        const block = map.blocks.find((b) => b.id === p.blockId)
-        return resolvePlotUnitType(p, block) !== 'ركن'
-      }) ?? catPlots[0]
-    const corner = catPlots.find((p) => {
-      const block = map.blocks.find((b) => b.id === p.blockId)
-      return resolvePlotUnitType(p, block) === 'ركن'
-    })
-
-    const nm = normal?.meta as Record<string, unknown> | undefined
-    if (nm) {
-      const bp = parseMetaNum(nm.price)
-      const bep = parseMetaNum(nm.employeePrice)
-      const ba = parseMetaNum(nm.area)
-      if (bp != null) out[cat].basePrice = bp
-      if (bep != null) out[cat].baseEmployeePrice = bep
-      if (ba != null) out[cat].baseArea = ba
-    }
-
-    if (corner?.meta && nm) {
-      const cm = corner.meta as Record<string, unknown>
-      const cp = parseMetaNum(cm.price)
-      const ca = parseMetaNum(cm.area)
-      const baseP = parseMetaNum(nm.price) ?? out[cat].basePrice
-      const baseA = parseMetaNum(nm.area) ?? out[cat].baseArea
-      if (cp != null && baseP > 0) {
-        const pct = ((cp / baseP - 1) * 100)
-        if (Number.isFinite(pct)) out[cat].cornerPremium = Math.round(pct * 100) / 100
-      }
-      if (ca != null && baseA != null) {
-        out[cat].cornerAreaBonus = Math.round(ca - baseA)
-      }
-    }
-  }
-  return out
-}
-
-function loadCategoryConfigsFromStorage(mapId: MapZoneId = 'default'): Record<'A' | 'B' | 'C', CategoryConfig> | null {
-  if (typeof window === 'undefined') return null
-  try {
-    const keys = [categoryConfigsStorageKey(mapId)]
-    if (mapId === 'default') keys.push(LEGACY_CATEGORY_CONFIGS_STORAGE_KEY)
-    let raw: string | null = null
-    for (const key of keys) {
-      raw = window.localStorage.getItem(key)
-      if (raw) break
-    }
-    if (!raw) return null
-    const p = JSON.parse(raw) as unknown
-    if (!p || typeof p !== 'object') return null
-    for (const cat of ['A', 'B', 'C'] as const) {
-      const c = (p as Record<string, unknown>)[cat]
-      if (!c || typeof c !== 'object') return null
-      const o = c as Record<string, unknown>
-      if (
-        typeof o.basePrice !== 'number' ||
-        typeof o.baseArea !== 'number' ||
-        typeof o.cornerPremium !== 'number' ||
-        typeof o.cornerAreaBonus !== 'number'
-      ) {
-        return null
-      }
-    }
-    const loaded = cloneCategoryConfigs(p as Record<'A' | 'B' | 'C', CategoryConfig>)
-    for (const cat of ['A', 'B', 'C'] as const) {
-      const o = (p as Record<string, unknown>)[cat] as Record<string, unknown>
-      if (typeof o.baseEmployeePrice === 'number') {
-        loaded[cat].baseEmployeePrice = o.baseEmployeePrice
-      } else {
-        loaded[cat].baseEmployeePrice = loaded[cat].basePrice
-      }
-    }
-    return loaded
-  } catch {
-    return null
-  }
-}
-
-function persistCategoryConfigsToStorage(c: Record<'A' | 'B' | 'C', CategoryConfig>, mapId: MapZoneId): void {
-  if (typeof window === 'undefined') return
-  try {
-    window.localStorage.setItem(categoryConfigsStorageKey(mapId), JSON.stringify(c))
-  } catch {
-    // ignore quota / private mode
-  }
-}
+/** Matches Tailwind's `lg` breakpoint: below it the sidebar is an overlay drawer. */
+const isDesktop = () => window.matchMedia('(min-width: 1024px)').matches;
 
 export default function App() {
   const toast = useToast();
   const { profile, isAdmin, signOut } = useAuth();
-  const initialCategoryConfigs = useMemo(
-    () => cloneCategoryConfigs(loadCategoryConfigsFromStorage('default') ?? DEFAULT_CONFIGS),
-    [],
-  );
-  const [configs, setConfigs] = useState(initialCategoryConfigs);
-  const [savedConfigs, setSavedConfigs] = useState(() => cloneCategoryConfigs(initialCategoryConfigs));
+  /** Saved (server) zone settings — admin only; null while loading or if loading failed. */
+  const [zoneSettings, setZoneSettings] = useState<ZoneSettings | null>(null);
+  const [draftSettings, setDraftSettings] = useState<ZoneSettings>(() => defaultZoneSettings());
+  const [settingsOnServer, setSettingsOnServer] = useState(true);
+  const [settingsNeedDerive, setSettingsNeedDerive] = useState(false);
+  const [publicSettings, setPublicSettings] = useState<ZonePublicSettings>({ categoryImages: {} });
+  const [draftPublicSettings, setDraftPublicSettings] = useState<ZonePublicSettings>({ categoryImages: {} });
+  const [applyScopeOpen, setApplyScopeOpen] = useState(false);
+  const [applyScope, setApplyScope] = useState<TemplateApplyScope>('following');
   const [settingsSaveLoading, setSettingsSaveLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [filter, setFilter] = useState<'all' | UnitStatus>('all');
   const [selectedUnit, setSelectedUnit] = useState<Unit | null>(null);
-  const [view, setView] = useState<'dashboard' | 'map' | 'settings' | 'sales_reports' | 'notifications' | 'profile' | 'users'>('map');
+  const [view, setView] = useState<'dashboard' | 'map' | 'units' | 'settings' | 'sales_reports' | 'notifications' | 'profile' | 'users'>('map');
+  const [unitsPreselect, setUnitsPreselect] = useState<string[]>([]);
   const [teamProfiles, setTeamProfiles] = useState<ProfileRow[]>([]);
   const [salesLog, setSalesLog] = useState<SalesLogRow[]>([]);
   const [reservationDuration, setReservationDuration] = useState<number>(24);
-  const [manualCollectionRate, setManualCollectionRate] = useState<number | null>(null);
+  const manualCollectionRate = zoneSettings?.collectionRate ?? null;
   const [isEditingCollection, setIsEditingCollection] = useState(false);
   const [tempCollection, setTempCollection] = useState<string>('');
 
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(isDesktop);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [bookingName, setBookingName] = useState('');
   const [bookingNote, setBookingNote] = useState('');
-  const [isEditingPrice, setIsEditingPrice] = useState(false);
-  const [tempPrice, setTempPrice] = useState<number | string>('');
-  const [isEditingEmployeePrice, setIsEditingEmployeePrice] = useState(false);
-  const [tempEmployeePrice, setTempEmployeePrice] = useState<number | string>('');
-  const [editingUnitIdInTable, setEditingUnitIdInTable] = useState<string | null>(null);
-  const [tempPriceInTable, setTempPriceInTable] = useState<number | string>('');
-  const [editingEmployeePriceUnitId, setEditingEmployeePriceUnitId] = useState<string | null>(null);
-  const [tempEmployeePriceInTable, setTempEmployeePriceInTable] = useState<number | string>('');
   const [signOutConfirmOpen, setSignOutConfirmOpen] = useState(false);
-  const [resetDefaultsConfirmOpen, setResetDefaultsConfirmOpen] = useState(false);
   const [editingEmployee, setEditingEmployee] = useState<ProfileRow | null>(null)
   const [pendingEmployeeUpdate, setPendingEmployeeUpdate] = useState<null | {
     userId: string
@@ -265,7 +119,6 @@ export default function App() {
     userName: string
   }>(null)
   const [signOutActionLoading, setSignOutActionLoading] = useState(false)
-  const [resetDefaultsLoading, setResetDefaultsLoading] = useState(false)
   const [employeeSaveLoading, setEmployeeSaveLoading] = useState(false)
   const [deleteEmployeeLoading, setDeleteEmployeeLoading] = useState(false)
   const selectedPlotIdsOnMap = useMapStore((s) => s.selectedPlotIds);
@@ -275,58 +128,59 @@ export default function App() {
   const activeMapId = useMapStore((s) => s.activeMapId);
   const zoneLoading = useMapStore((s) => s.zoneLoading);
   const setActiveMapId = useMapStore((s) => s.setActiveMapId);
-  const updateMapPlot = useMapStore((s) => s.updatePlot);
-  const activeZone = useMemo(() => getZoneConfig(activeMapId), [activeMapId]);
+  const zones = useZonesStore((s) => s.zones);
+  const activeZone = useMemo(() => getZoneConfig(activeMapId), [activeMapId, zones]);
 
   const handleZoneChange = React.useCallback((nextZoneId: MapZoneId) => {
     if (nextZoneId === activeMapId || zoneLoading) return
-    persistCategoryConfigsToStorage(configs, activeMapId)
-    persistZonePrefs(activeMapId, {
-      reservationDuration,
-      manualCollectionRate,
-    })
     setActiveMapId(nextZoneId)
-  }, [activeMapId, zoneLoading, configs, reservationDuration, manualCollectionRate, setActiveMapId])
+  }, [activeMapId, zoneLoading, setActiveMapId])
 
-  const configsLoadedForZoneRef = useRef<MapZoneId | null>(null)
-
+  // Zone settings live on the server; sales only read the public part (category images).
   useEffect(() => {
-    const prefs = loadZonePrefs(activeMapId)
-    setReservationDuration(prefs.reservationDuration)
-    setManualCollectionRate(prefs.manualCollectionRate)
-
-    const stored = loadCategoryConfigsFromStorage(activeMapId)
-    if (stored) {
-      setConfigs(stored)
-      setSavedConfigs(cloneCategoryConfigs(stored))
-      configsLoadedForZoneRef.current = activeMapId
-      return
+    let cancelled = false
+    setSettingsNeedDerive(false)
+    void fetchZonePublicSettings(activeMapId).then((ps) => {
+      if (cancelled) return
+      setPublicSettings(ps)
+      setDraftPublicSettings(ps)
+    })
+    if (!isAdmin) {
+      setZoneSettings(null)
+      return () => { cancelled = true }
     }
-
-    configsLoadedForZoneRef.current = null
-    const defaults = cloneCategoryConfigs(DEFAULT_CONFIGS)
-    setConfigs(defaults)
-    setSavedConfigs(defaults)
-  }, [activeMapId])
+    setZoneSettings(null)
+    void fetchZoneSettings(activeMapId).then(({ settings, error }) => {
+      if (cancelled) return
+      if (error) {
+        toast.error(`تعذر تحميل إعدادات الزون: ${error}`)
+        return
+      }
+      // First run after the move: adopt what this browser had, else read templates from unit values.
+      const local = settings ? null : legacyLocalZoneSettings(activeMapId)
+      const next = settings ?? local ?? defaultZoneSettings()
+      setZoneSettings(next)
+      setDraftSettings(cloneZoneSettings(next))
+      setSettingsOnServer(!!settings)
+      setSettingsNeedDerive(!settings && !local)
+      setReservationDuration(next.reservationHours)
+    })
+    return () => { cancelled = true }
+  }, [activeMapId, isAdmin])
 
   useEffect(() => {
-    if (configsLoadedForZoneRef.current === activeMapId) return
-    if (loadCategoryConfigsFromStorage(activeMapId)) return
-    if (!mapData.plots?.length) return
-    const derived = deriveCategoryConfigsFromMap(mapData)
-    setConfigs(derived)
-    setSavedConfigs(cloneCategoryConfigs(derived))
-    configsLoadedForZoneRef.current = activeMapId
-  }, [activeMapId, mapData])
-
-  useEffect(() => {
-    persistZonePrefs(activeMapId, { reservationDuration, manualCollectionRate })
-  }, [activeMapId, reservationDuration, manualCollectionRate])
+    if (!settingsNeedDerive || zoneLoading || !mapData.plots.length) return
+    const next = { ...defaultZoneSettings(), categories: deriveCategoriesFromMap(mapData) }
+    setZoneSettings(next)
+    setDraftSettings(cloneZoneSettings(next))
+    setSettingsNeedDerive(false)
+  }, [settingsNeedDerive, zoneLoading, mapData])
 
   useEffect(() => {
     // Role is known here (RequireAuth gates App on a loaded profile).
     setPlotStateViewerIsAdmin(isAdmin)
     void bootstrapPublicMap()
+    void loadZones().then(({ error }) => error && console.warn('[zones]', error))
   }, [])
 
   const SALES_ALLOWED_VIEWS = ['map', 'profile'] as const
@@ -387,8 +241,8 @@ export default function App() {
   }, [isAdmin, view, reloadTeamProfiles])
 
   const data = useMemo(
-    () => legacyBlocksFromMapData(enrichMapDataFromCategoryConfigs(mapData, savedConfigs)),
-    [mapData, savedConfigs],
+    () => legacyBlocksFromMapData(enrichMapDataFromCategoryConfigs(mapData, zoneSettings?.categories ?? {})),
+    [mapData, zoneSettings],
   );
 
   const soldUnits = useMemo(() => {
@@ -416,44 +270,32 @@ export default function App() {
     };
   }, [data]);
 
-  /** Optimistic plot update + server write; rolls back and reports if the write fails. */
-  const persistPlotPatch = async (unitId: string, makePatch: (plot: Plot) => Partial<Plot>) => {
-    const prev = useMapStore.getState().map.plots.find((p) => p.id === unitId)
-    if (!prev) return
-    updateMapPlot(unitId, makePatch(prev))
-    if (!isSupabaseConfigured()) return
-    const next = useMapStore.getState().map.plots.find((p) => p.id === unitId)
-    if (!next) return
-    const { error } = await upsertPlotStateFromPlot(next, activeMapId)
-    if (error) {
-      updateMapPlot(unitId, prev)
-      toast.error(`تعذر الحفظ على الخادم: ${error}`)
-    }
-  }
-
-  const updateUnitPrice = (unitId: string, newPrice: number) =>
-    persistPlotPatch(unitId, (p) => ({ meta: { ...(p.meta ?? {}), price: newPrice } }))
-
-  const updateUnitEmployeePrice = (unitId: string, newEmployeePrice: number) =>
-    persistPlotPatch(unitId, (p) => ({ meta: { ...(p.meta ?? {}), employeePrice: newEmployeePrice } }))
-
   const handleBooking = async (unitId: string, status: UnitStatus, name?: string, note?: string, durationHours?: number) => {
-    const reservedUntilIso =
-      (status === UnitStatus.RESERVED && durationHours)
+    const reservedUntil =
+      status === UnitStatus.RESERVED && durationHours
         ? new Date(Date.now() + durationHours * 60 * 60 * 1000).toISOString()
         : undefined
     setBookingName('')
     setBookingNote('')
-    await persistPlotPatch(unitId, (plot) => ({
-      status: status as PlotStatus,
-      meta: {
-        ...(plot.meta ?? {}),
-        customerName: status !== UnitStatus.AVAILABLE ? name : undefined,
-        note: status !== UnitStatus.AVAILABLE ? note : undefined,
-        reservedAt: status === UnitStatus.RESERVED ? new Date().toISOString() : undefined,
-        reservedUntil: status === UnitStatus.RESERVED ? reservedUntilIso : undefined,
-      },
-    }))
+    const { error } = await persistPlotChanges(
+      activeMapId,
+      [unitId],
+      (p) => applyStatusToPlot(p, status as PlotStatus, { customerName: name, note, reservedUntil }),
+      UNIT_COLUMNS.status,
+    )
+    if (error) toast.error(`تعذر الحفظ على الخادم: ${error}`)
+  }
+
+  /** Initial / employee hold → final sale, keeping the customer and note. */
+  const confirmAsSold = async (unitId: string) => {
+    const { error } = await persistPlotChanges(
+      activeMapId,
+      [unitId],
+      (p) => ({ ...withMeta(p, { reservedAt: undefined, reservedUntil: undefined }), status: 'sold' }),
+      UNIT_COLUMNS.status,
+    )
+    if (error) toast.error(`تعذر الحفظ على الخادم: ${error}`)
+    else toast.success('تم تثبيت الحجز النهائي.')
   }
 
   const unitById = useMemo(() => {
@@ -466,10 +308,6 @@ export default function App() {
     if (!isAdmin && !isUnitAvailableForSales(unit.status)) return
     const resolved = options?.fromSettingsPreview ? unit : (unitById.get(unit.id) ?? unit);
     setSelectedUnit(resolved);
-    setTempPrice(resolved.price || 0);
-    setTempEmployeePrice(resolved.employeePrice || 0);
-    setIsEditingPrice(false);
-    setIsEditingEmployeePrice(false);
   };
 
   useEffect(() => {
@@ -510,60 +348,78 @@ export default function App() {
     })).filter(b => b.units.length > 0);
   }, [data, searchTerm, filter]);
 
-  const updateAllPrices = async (newConfigs: typeof configs) => {
-    useMapStore.setState((s) => ({
-      map: applyCategoryConfigsToMap(s.map, newConfigs),
-    }))
-    const map = useMapStore.getState().map
-    if (!isSupabaseConfigured()) {
-      return { plotStateError: null as string | null, designError: null as string | null }
-    }
-    const plotStateResult = await upsertPlotPricesRemote(map, activeMapId)
-    const designResult = await publishDesignRemote(map, activeMapId)
-    const plotStateError = plotStateResult.error ?? null
-    const designError = designResult.error ?? null
-    if (plotStateError) console.warn('[settings] plot_state sync:', plotStateError)
-    if (designError) console.warn('[settings] design publish:', designError)
-    return { plotStateError, designError }
-  }
+  const settingsDirty =
+    !settingsOnServer ||
+    JSON.stringify(draftSettings) !== JSON.stringify(zoneSettings) ||
+    JSON.stringify(draftPublicSettings) !== JSON.stringify(publicSettings)
+  const categoriesDirty =
+    JSON.stringify(draftSettings.categories) !== JSON.stringify(zoneSettings?.categories ?? null)
 
-  const configsDirty = useMemo(() => {
-    return (['A', 'B', 'C'] as const).some(
-      (cat) =>
-        configs[cat].basePrice !== savedConfigs[cat].basePrice ||
-        configs[cat].baseEmployeePrice !== savedConfigs[cat].baseEmployeePrice ||
-        configs[cat].baseArea !== savedConfigs[cat].baseArea ||
-        configs[cat].cornerPremium !== savedConfigs[cat].cornerPremium ||
-        configs[cat].cornerAreaBonus !== savedConfigs[cat].cornerAreaBonus,
-    )
-  }, [configs, savedConfigs])
+  const scopeCounts = useMemo(() => {
+    if (!applyScopeOpen || !zoneSettings) return null
+    const count = (scope: TemplateApplyScope) =>
+      applyCategoryTemplates(mapData, draftSettings.categories, zoneSettings.categories, scope).changedIds.length
+    return { following: count('following'), available: count('available'), all: count('all') }
+  }, [applyScopeOpen, zoneSettings, draftSettings, mapData])
 
-  const settingsPreviewData = useMemo(
-    () => legacyBlocksFromMapData(applyCategoryConfigsToMap(mapData, configs)),
-    [mapData, configs],
-  )
-
-  const handleSaveProjectSettings = async () => {
+  const commitSettings = async (scope: TemplateApplyScope) => {
+    if (!zoneSettings) return
     setSettingsSaveLoading(true)
     try {
-      const { plotStateError, designError } = await updateAllPrices(configs)
-      const ok = !plotStateError && !designError
-      if (ok) {
-        const next = cloneCategoryConfigs(configs)
-        setSavedConfigs(next)
-        persistCategoryConfigsToStorage(next, activeMapId)
-        toast.success(
-          isSupabaseConfigured()
-            ? 'تم حفظ إعدادات المشروع ومزامنتها مع الخادم.'
-            : 'تم حفظ الإعدادات محليًا في المتصفح.',
+      if (scope !== 'none') {
+        const { map: next, changedIds } = applyCategoryTemplates(
+          mapData,
+          draftSettings.categories,
+          zoneSettings.categories,
+          scope,
         )
-      } else {
-        const msg = [plotStateError, designError].filter(Boolean).join(' · ')
-        toast.error(msg || 'فشل الحفظ على الخادم — لم تُحدَّث البيانات.')
+        if (changedIds.length) {
+          const byId = new Map(next.plots.map((p) => [p.id, p]))
+          const { error } = await persistPlotChanges(activeMapId, changedIds, (p) => byId.get(p.id) ?? null, UNIT_COLUMNS.template)
+          if (error) {
+            toast.error(`لم تُحدَّث الوحدات: ${error}`)
+            return
+          }
+        }
       }
+      const publicChanged = JSON.stringify(draftPublicSettings) !== JSON.stringify(publicSettings)
+      const [a, b] = await Promise.all([
+        saveZoneSettings(activeMapId, draftSettings),
+        publicChanged ? saveZonePublicSettings(activeMapId, draftPublicSettings) : Promise.resolve({ error: null }),
+      ])
+      if (a.error || b.error) {
+        toast.error(`تعذر حفظ الإعدادات: ${[a.error, b.error].filter(Boolean).join(' · ')}`)
+        return
+      }
+      setZoneSettings(cloneZoneSettings(draftSettings))
+      setPublicSettings(draftPublicSettings)
+      setSettingsOnServer(true)
+      setApplyScopeOpen(false)
+      setReservationDuration(draftSettings.reservationHours)
+      toast.success('تم حفظ إعدادات الزون على الخادم.')
     } finally {
       setSettingsSaveLoading(false)
     }
+  }
+
+  const handleSaveProjectSettings = () => {
+    if (categoriesDirty && zoneSettings) {
+      setApplyScope('following')
+      setApplyScopeOpen(true)
+    } else void commitSettings('none')
+  }
+
+  const saveCollectionRate = async (value: number | null) => {
+    if (!zoneSettings) return
+    const next = { ...zoneSettings, collectionRate: value }
+    const { error } = await saveZoneSettings(activeMapId, next)
+    if (error) {
+      toast.error(`تعذر حفظ نسبة التحصيل: ${error}`)
+      return
+    }
+    setZoneSettings(next)
+    setDraftSettings((d) => ({ ...d, collectionRate: value }))
+    setSettingsOnServer(true)
   }
 
   const handleConfirmSignOut = async () => {
@@ -573,27 +429,6 @@ export default function App() {
       setSignOutConfirmOpen(false)
     } finally {
       setSignOutActionLoading(false)
-    }
-  }
-
-  const handleConfirmResetDefaults = async () => {
-    setResetDefaultsLoading(true)
-    try {
-      const defaults = cloneCategoryConfigs(DEFAULT_CONFIGS)
-      setConfigs(defaults)
-      const { plotStateError, designError } = await updateAllPrices(defaults)
-      const ok = !plotStateError && !designError
-      setResetDefaultsConfirmOpen(false)
-      if (ok) {
-        setSavedConfigs(defaults)
-        persistCategoryConfigsToStorage(defaults, activeMapId)
-        toast.success('تم استعادة الإعدادات الافتراضية وحفظها.')
-      } else {
-        const msg = [plotStateError, designError].filter(Boolean).join(' · ')
-        toast.error(msg || 'تعذر حفظ الإعدادات الافتراضية على الخادم.')
-      }
-    } finally {
-      setResetDefaultsLoading(false)
     }
   }
 
@@ -634,13 +469,23 @@ export default function App() {
   }
 
   return (
-    <div className={`min-h-screen flex bg-slate-100 font-sans text-slate-800 selection:bg-primary/20 selection:text-primary ${view === 'map' ? 'overflow-visible' : 'overflow-hidden'}`} dir="rtl">
-      {/* Sidebar */}
+    <div className={`min-h-dvh flex bg-slate-100 font-sans text-slate-800 selection:bg-primary/20 selection:text-primary ${view === 'map' ? 'overflow-visible' : 'overflow-hidden'}`} dir="rtl">
+      {/* Sidebar: inline on desktop, overlay drawer on phones */}
       <AnimatePresence>
         {isSidebarOpen && !isFullscreen && (
-          <motion.aside 
+          <motion.div
+            key="sidebar-backdrop"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[55] bg-slate-900/40 lg:hidden"
+            onClick={() => setIsSidebarOpen(false)}
+          />
+        )}
+        {isSidebarOpen && !isFullscreen && (
+          <motion.aside
+            key="sidebar"
             initial={{ x: 300 }} animate={{ x: 0 }} exit={{ x: 300 }}
-            className="w-64 bg-white border-l border-slate-200 z-50 flex flex-col shadow-xl"
+            className="fixed inset-y-0 right-0 z-[60] w-64 max-w-[80vw] lg:static lg:z-50 lg:max-w-none bg-white border-l border-slate-200 flex flex-col shadow-xl"
+            onClick={(e) => { if (!isDesktop() && (e.target as HTMLElement).closest('button')) setIsSidebarOpen(false) }}
           >
             <div className="p-6 pb-2 border-b border-slate-50">
               <div className="flex items-center gap-3 text-primary">
@@ -655,6 +500,9 @@ export default function App() {
                 <SidebarItem icon={<LayoutGrid size={20} />} label="لوحة التحكم" active={view === 'dashboard'} onClick={() => setView('dashboard')} />
               )}
               <SidebarItem icon={<MapIcon size={20} />} label="خريطة المدينة" active={view === 'map'} onClick={() => setView('map')} />
+              {isAdmin && (
+                <SidebarItem icon={<Table2 size={20} />} label="إدارة الوحدات" active={view === 'units'} onClick={() => setView('units')} />
+              )}
               {isAdmin && (
                 <>
                   <div className="pt-4 pb-2 px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">الإحصائيات</div>
@@ -682,19 +530,21 @@ export default function App() {
       </AnimatePresence>
 
       {/* Main Content */}
-      <main className={`flex-1 flex flex-col h-screen relative ${view === 'map' ? 'overflow-visible min-h-0' : 'overflow-hidden'}`}>
+      <main className={`flex-1 min-w-0 flex flex-col h-dvh relative ${view === 'map' ? 'overflow-visible min-h-0' : 'overflow-hidden'}`}>
         {!isFullscreen && (
-          <button 
+          <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="absolute top-6 right-6 z-50 p-2 bg-white rounded-lg border border-slate-200 shadow-sm hover:bg-slate-50 transition-colors"
+            aria-label={isSidebarOpen ? 'إخفاء القائمة' : 'إظهار القائمة'}
+            className="absolute top-3 right-3 md:top-6 md:right-6 z-50 p-2 bg-white rounded-lg border border-slate-200 shadow-sm hover:bg-slate-50 transition-colors"
           >
-            {isSidebarOpen ? <ChevronLeft size={20} /> : <div className="p-0.5"><LayoutGrid size={20} /></div>}
+            {/* Sidebar sits on the right (RTL) and closes toward the right */}
+            {isSidebarOpen ? <ChevronRight size={20} /> : <div className="p-0.5"><LayoutGrid size={20} /></div>}
           </button>
         )}
 
         {!isFullscreen && (
-          <header className="h-20 bg-white border-b border-slate-200 px-8 py-4 flex items-center justify-between shrink-0 z-40 pr-20 gap-4">
-          <div className="flex items-center gap-4 bg-slate-100 rounded-2xl px-4 py-2 w-full max-w-lg border border-slate-200/50">
+          <header className="min-h-16 md:min-h-20 bg-white border-b border-slate-200 pl-4 md:pl-8 pr-16 md:pr-20 py-3 md:py-4 flex flex-wrap items-center justify-between shrink-0 z-40 gap-2 md:gap-4">
+          <div className="flex items-center gap-3 md:gap-4 bg-slate-100 rounded-2xl px-4 py-2 order-last basis-full md:order-none md:basis-auto md:flex-1 min-w-0 md:max-w-lg border border-slate-200/50">
             <Search size={18} className="text-slate-400" />
             <input 
               type="text" placeholder="ابحث عن وحدة أو بلوك..."
@@ -714,16 +564,16 @@ export default function App() {
         <div className={`flex-1 relative min-h-0 ${view === 'map' ? 'overflow-visible' : 'overflow-hidden'}`}>
           <AnimatePresence mode="wait">
             {view === 'dashboard' ? (
-              <motion.div key="dashboard" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="h-full overflow-y-auto p-8 space-y-8">
+              <motion.div key="dashboard" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="h-full overflow-y-auto p-4 md:p-8 space-y-6 md:space-y-8">
                 <div>
                   <h2 className="text-2xl font-black text-slate-900 tracking-tight">لوحة التحكم — {activeZone.labelAr}</h2>
                   <p className="text-slate-400 font-bold mt-1 text-sm">إحصائيات ووحدات {activeZone.labelAr}</p>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 md:gap-6">
                   <StatCard label="إجمالي الوحدات" value={stats.total} icon={<Building2 className="text-blue-500" />} sub={activeZone.labelAr} />
                   <StatCard label="الوحدات المباعة" value={stats.sold} icon={<CheckCircle2 className="text-red-600" />} sub={`${stats.percentage}% مباع`} />
                   <StatCard label="الوحدات المتبقية" value={stats.available} icon={<Circle className="text-amber-500" />} sub={`${100 - stats.percentage}% متبقي`} />
-                  <div className="bg-primary rounded-3xl p-6 text-white shadow-lg shadow-primary/20 relative overflow-hidden group">
+                  <div className="bg-primary rounded-3xl p-4 md:p-6 text-white shadow-lg shadow-primary/20 relative overflow-hidden group">
                     <TrendingUp className="absolute -bottom-2 -right-2 opacity-20" size={80} />
                     <div className="flex justify-between items-start relative z-10">
                       <span className="text-sm font-bold opacity-80">نسبة التحصيل</span>
@@ -746,13 +596,13 @@ export default function App() {
                           onChange={(e) => setTempCollection(e.target.value)}
                           onBlur={() => {
                             const val = parseFloat(tempCollection);
-                            if (!isNaN(val)) setManualCollectionRate(val);
+                            if (!isNaN(val)) void saveCollectionRate(val);
                             setIsEditingCollection(false);
                           }}
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') {
                               const val = parseFloat(tempCollection);
-                              if (!isNaN(val)) setManualCollectionRate(val);
+                              if (!isNaN(val)) void saveCollectionRate(val);
                               setIsEditingCollection(false);
                             }
                           }}
@@ -793,10 +643,10 @@ export default function App() {
                 </div>
               </motion.div>
             ) : view === 'sales_reports' ? (
-              <motion.div key="sales_reports" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="h-full overflow-y-auto p-8 space-y-8">
-                <div className="flex items-center justify-between">
+              <motion.div key="sales_reports" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="h-full overflow-y-auto p-4 md:p-8 space-y-6 md:space-y-8">
+                <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <h2 className="text-3xl font-black text-slate-900 tracking-tight">تقارير المبيعات — {activeZone.labelAr}</h2>
+                    <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">تقارير المبيعات — {activeZone.labelAr}</h2>
                     <p className="text-slate-400 font-bold mt-1 text-sm">مبيعات وعمليات {activeZone.labelAr} فقط</p>
                   </div>
                   <div className="flex gap-4">
@@ -834,18 +684,20 @@ export default function App() {
                   })}
                 </div>
 
-                <div className="bg-white rounded-[40px] border border-slate-200 shadow-xl overflow-hidden">
+                <div className="bg-white rounded-2xl md:rounded-[40px] border border-slate-200 shadow-xl overflow-hidden">
                   <div className="p-6 border-b border-slate-100 bg-slate-50/50">
                     <h3 className="font-black text-slate-800">سجل المبيعات (قاعدة البيانات)</h3>
                   </div>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-right border-collapse">
+                    <table className="w-full text-right border-collapse whitespace-nowrap">
                       <thead>
                         <tr className="bg-slate-50 border-b border-slate-100">
                           <th className="p-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">التاريخ</th>
                           <th className="p-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">الإجراء</th>
                           <th className="p-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">الوحدة</th>
                           <th className="p-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">العميل</th>
+                          <th className="p-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">التفاصيل</th>
+                          <th className="p-4 text-[10px] font-black text-slate-400 uppercase tracking-widest">بواسطة</th>
                           <th className="p-4 text-[10px] font-black text-slate-400 uppercase tracking-widest text-left">القيمة</th>
                         </tr>
                       </thead>
@@ -861,9 +713,11 @@ export default function App() {
                               <td className="p-4 text-xs font-medium text-slate-500">
                                 {new Date(row.created_at).toLocaleString('ar-IQ')}
                               </td>
-                              <td className="p-4 font-bold text-slate-700">{row.action}</td>
-                              <td className="p-4 font-black">{row.plot_id}</td>
+                              <td className="p-4 font-bold text-slate-700">{SALES_ACTION_AR[row.action] ?? row.action}</td>
+                              <td className="p-4 font-black">{u?.propertyCode ?? row.plot_id}</td>
                               <td className="p-4 font-bold text-slate-700">{row.customer_name || '—'}</td>
+                              <td className="p-4 text-xs text-slate-500 whitespace-normal min-w-48">{describeLogDetails(row.details) || '—'}</td>
+                              <td className="p-4 text-xs font-bold text-slate-500">{teamProfiles.find((t) => t.id === row.actor_id)?.name ?? (row.actor_id ? '—' : 'النظام')}</td>
                               <td
                                 className={`p-4 text-left font-black ${
                                   row.action === 'sold' ? 'text-red-600' : 'text-primary'
@@ -880,10 +734,10 @@ export default function App() {
                 </div>
               </motion.div>
             ) : view === 'notifications' ? (
-              <motion.div key="notifications" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.05 }} className="h-full overflow-y-auto p-8 space-y-6 max-w-3xl mx-auto">
-                <div className="flex items-center justify-between mb-8">
+              <motion.div key="notifications" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.05 }} className="h-full overflow-y-auto p-4 md:p-8 space-y-6 max-w-3xl mx-auto">
+                <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
                   <div>
-                    <h2 className="text-3xl font-black text-slate-900 tracking-tight">التنبيهات — {activeZone.labelAr}</h2>
+                    <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">التنبيهات — {activeZone.labelAr}</h2>
                     <p className="text-slate-400 font-bold mt-1 tracking-tight">سجل العمليات الأخير لـ {activeZone.labelAr}</p>
                   </div>
                   <div className="p-4 bg-white border border-slate-200 rounded-[24px] shadow-sm flex items-center gap-4">
@@ -895,16 +749,8 @@ export default function App() {
                 <div className="space-y-4">
                   {salesLog.slice(0, 40).map((row, idx) => {
                     const u = unitById.get(row.plot_id)
-                    const title =
-                      row.action === 'sold'
-                        ? `بيع: ${row.plot_id}`
-                        : row.action === 'reserved'
-                          ? `حجز: ${row.plot_id}`
-                          : row.action === 'employee_reserved'
-                            ? `حجز للموظف: ${row.plot_id}`
-                          : row.action === 'released'
-                            ? `إلغاء حجز: ${row.plot_id}`
-                            : `تغيير سعر: ${row.plot_id}`
+                    const title = `${SALES_ACTION_AR[row.action] ?? row.action}: ${u?.propertyCode ?? row.plot_id}`
+                    const detailText = describeLogDetails(row.details)
                     const iconAccent =
                       row.action === 'sold'
                         ? 'bg-red-100 text-red-600 group-hover:bg-red-600 group-hover:text-white'
@@ -954,10 +800,11 @@ export default function App() {
                                   </>
                                 )}
                               </>
-                            ) : (
+                            ) : !detailText ? (
                               <span className="text-slate-400">—</span>
-                            )}
+                            ) : null}
                           </p>
+                          {detailText && <p className="text-xs text-slate-500 font-medium mt-1">{detailText}</p>}
                         </div>
                       </motion.div>
                     )
@@ -972,13 +819,13 @@ export default function App() {
                 </div>
               </motion.div>
             ) : view === 'profile' ? (
-              <motion.div key="profile" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9 }} className="h-full min-h-0 overflow-y-auto p-12 pb-16 flex flex-col items-center">
-                <div className="w-full max-w-2xl shrink-0 bg-white rounded-[48px] border border-slate-200 shadow-2xl flex flex-col items-center p-12 pb-14 relative">
+              <motion.div key="profile" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9 }} className="h-full min-h-0 overflow-y-auto p-4 pb-8 md:p-12 md:pb-16 flex flex-col items-center">
+                <div className="w-full max-w-2xl shrink-0 bg-white rounded-3xl md:rounded-[48px] border border-slate-200 shadow-2xl flex flex-col items-center p-6 pb-8 md:p-12 md:pb-14 relative">
                    <div className="absolute top-0 left-0 right-0 h-40 bg-primary/5 -z-10" />
-                   <div className="w-32 h-32 rounded-[40px] bg-white border-4 border-white shadow-2xl flex items-center justify-center text-primary mb-6 group overflow-hidden">
+                   <div className="w-24 h-24 md:w-32 md:h-32 rounded-3xl md:rounded-[40px] bg-white border-4 border-white shadow-2xl flex items-center justify-center text-primary mb-6 group overflow-hidden">
                      <UserIcon size={64} className="group-hover:scale-110 transition-transform" />
                    </div>
-                   <h2 className="text-4xl font-black text-slate-900 tracking-tight">
+                   <h2 className="text-2xl md:text-4xl font-black text-slate-900 tracking-tight">
                      {profile?.name || (isAdmin ? 'مدير' : 'مندوب')}
                    </h2>
                    <p className="text-slate-400 font-bold mb-2 uppercase tracking-widest text-xs">
@@ -1004,14 +851,14 @@ export default function App() {
                           <Settings className="text-slate-400 group-hover:text-primary transition-colors" />
                           <span className="font-bold text-slate-700">تعديل ملف المستخدم</span>
                         </div>
-                        <ChevronLeft size={20} className="text-slate-300 transform rotate-180" />
+                        <ChevronLeft size={20} className="text-slate-300" />
                      </div>
                      <div className="flex items-center justify-between p-5 bg-white border border-slate-100 rounded-3xl hover:border-primary/20 transition-all cursor-pointer group">
                         <div className="flex items-center gap-4">
                           <Bell className="text-slate-400 group-hover:text-primary transition-colors" />
                           <span className="font-bold text-slate-700">تفضيلات التنبيهات</span>
                         </div>
-                        <ChevronLeft size={20} className="text-slate-300 transform rotate-180" />
+                        <ChevronLeft size={20} className="text-slate-300" />
                      </div>
                    </div>
 
@@ -1025,10 +872,10 @@ export default function App() {
                 </div>
               </motion.div>
             ) : view === 'users' ? (
-              <motion.div key="users" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.05 }} className="h-full overflow-y-auto p-12 flex flex-col gap-8">
+              <motion.div key="users" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.05 }} className="h-full overflow-y-auto p-4 md:p-12 flex flex-col gap-6 md:gap-8">
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                   <div>
-                    <h2 className="text-4xl font-black text-slate-900 tracking-tight">موظفي المبيعات</h2>
+                    <h2 className="text-2xl md:text-4xl font-black text-slate-900 tracking-tight">موظفي المبيعات</h2>
                     <p className="text-slate-400 font-bold mt-1 tracking-tight">
                       المستخدمون المسجّلون في نظام التوثيق السحابي. أضِف موظفًا جديدًا أو عدّل/احذف الحسابات الحالية من البطاقات أدناه.
                     </p>
@@ -1042,7 +889,7 @@ export default function App() {
                     <motion.div
                       key={user.id}
                       layout
-                      className="bg-white p-8 rounded-[40px] border border-slate-200 shadow-sm relative group overflow-hidden"
+                      className="bg-white p-5 md:p-8 rounded-3xl md:rounded-[40px] border border-slate-200 shadow-sm relative group overflow-hidden"
                     >
                       <div className="absolute top-0 left-0 right-0 h-24 bg-slate-50 -z-10" />
                       <div className="flex items-start justify-between">
@@ -1091,266 +938,54 @@ export default function App() {
                   ))}
                 </div>
               </motion.div>
+            ) : view === 'units' && isAdmin ? (
+              <motion.div key="units" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="h-full min-h-0">
+                <UnitsManager
+                  units={data.flatMap((b) => b.units)}
+                  mapId={activeMapId}
+                  zoneLabel={activeZone.labelAr}
+                  categories={Object.keys(zoneSettings?.categories ?? {})}
+                  templates={zoneSettings?.categories ?? {}}
+                  reservationOptions={zoneSettings?.reservationOptions ?? [24, 48, 72]}
+                  preselectedIds={unitsPreselect}
+                  onConsumePreselect={() => setUnitsPreselect([])}
+                  onOpenUnit={(u) => openUnitModal(u)}
+                />
+              </motion.div>
             ) : view === 'settings' ? (
-              <motion.div key="settings" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.02 }} className="h-full min-h-0 overflow-y-auto flex flex-col p-8 gap-6">
-                <div className="flex items-center justify-between shrink-0">
-                  <div>
-                    <h2 className="text-3xl font-black text-slate-900 tracking-tight">إعدادات {activeZone.labelAr}</h2>
-                    <p className="text-slate-400 font-bold mt-1 tracking-tight uppercase">التحكم بالأسعار والمساحات لـ {activeZone.labelAr}</p>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => void handleSaveProjectSettings()}
-                      disabled={!configsDirty || settingsSaveLoading}
-                      className="flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-2xl text-xs font-black hover:opacity-95 transition-all disabled:opacity-40 disabled:pointer-events-none"
-                    >
-                      {settingsSaveLoading ? (
-                        <LoadingSpinner size="sm" className="border-white/30 border-t-white" />
-                      ) : (
-                        <Save size={16} />
-                      )}
-                      <span>حفظ التغييرات</span>
-                    </button>
-                    <button 
-                      type="button"
-                      onClick={() => setResetDefaultsConfirmOpen(true)}
-                      className="flex items-center gap-2 px-5 py-2.5 bg-slate-100 text-slate-600 rounded-2xl text-xs font-black hover:bg-slate-200 transition-all"
-                    >
-                      <RotateCcw size={16} />
-                      <span>استعادة الافتراضي</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 shrink-0">
-                  {(['A', 'B', 'C'] as const).map(cat => (
-                    <div key={cat} className="bg-white p-6 rounded-[32px] border border-slate-200 shadow-sm space-y-4">
-                      <div className="flex items-center justify-between">
-                        <span className={`px-4 py-1 rounded-xl text-[10px] font-black uppercase ${
-                          cat === 'A' ? 'bg-purple-100 text-purple-700' : cat === 'B' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-700'
-                        }`}>تصنيف {cat}</span>
-                        <Settings size={16} className="text-slate-300" />
-                      </div>
-                      <div className="space-y-4 pt-2">
-                        <div>
-                          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-2">السعر الداخلي الأساسي (IQD)</label>
-                          <input 
-                            type="number" 
-                            step={1000}
-                            className="w-full bg-slate-50 border border-slate-100 rounded-xl px-4 py-2 font-black text-slate-700 outline-none focus:ring-2 focus:ring-primary/20"
-                            value={configs[cat].basePrice}
-                            onChange={(e) => {
-                              const newCfgs = { ...configs, [cat]: { ...configs[cat], basePrice: Number(e.target.value) } };
-                              setConfigs(newCfgs);
-                            }}
-                          />
-                        </div>
-                        <div>
-                          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-2">سعر المندوب الأساسي (IQD)</label>
-                          <input
-                            type="number"
-                            step={1000}
-                            className="w-full bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-2 font-black text-emerald-800 outline-none focus:ring-2 focus:ring-emerald-200/60"
-                            value={configs[cat].baseEmployeePrice}
-                            onChange={(e) => {
-                              const newCfgs = { ...configs, [cat]: { ...configs[cat], baseEmployeePrice: Number(e.target.value) } };
-                              setConfigs(newCfgs);
-                            }}
-                          />
-                        </div>
-                        <div className="grid grid-cols-2 gap-4">
-                          <div>
-                            <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-2">المساحة (م²)</label>
-                            <input 
-                              type="number" 
-                              className="w-full bg-slate-50 border border-slate-100 rounded-xl px-4 py-2 font-black text-slate-700 outline-none"
-                              value={configs[cat].baseArea}
-                              onChange={(e) => {
-                                const newCfgs = { ...configs, [cat]: { ...configs[cat], baseArea: Number(e.target.value) } };
-                                setConfigs(newCfgs);
-                              }}
-                            />
-                          </div>
-                          <div>
-                            <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-2">زيادة الركن (%)</label>
-                            <input 
-                              type="number" 
-                              className="w-full bg-slate-50 border border-slate-100 rounded-xl px-4 py-2 font-black text-amber-600 outline-none"
-                              value={configs[cat].cornerPremium}
-                              onChange={(e) => {
-                                const newCfgs = { ...configs, [cat]: { ...configs[cat], cornerPremium: Number(e.target.value) } };
-                                setConfigs(newCfgs);
-                              }}
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex min-h-[min(65vh,900px)] flex-1 flex-col overflow-hidden rounded-[40px] border border-slate-200 bg-white shadow-2xl">
-                  <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
-                    <span className="text-xs font-black text-slate-800 uppercase tracking-tight">معاينة قائمة الوحدات المحدثة</span>
-                    <div className="flex bg-white rounded-xl p-1 border border-slate-200 shadow-sm scale-90 origin-left">
-                      {['الكل', 'A', 'B', 'C'].map((cat) => (
-                        <button key={cat} onClick={() => setSearchTerm(cat === 'الكل' ? '' : cat)} className={`px-4 py-1.5 rounded-lg text-[10px] font-black transition-all ${ (cat === 'الكل' && searchTerm === '') || searchTerm === cat ? 'bg-slate-900 text-white shadow-md' : 'text-slate-400 hover:text-slate-600' }`}> {cat === 'الكل' ? 'الكل' : `تصنيف ${cat}`} </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="min-h-0 flex-1 overflow-y-auto overflow-x-auto">
-                    <table className="w-full text-right border-collapse">
-                      <thead>
-                        <tr className="bg-slate-50 border-b border-slate-100 sticky top-0 z-10">
-                          <th className="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">الوحدة</th>
-                          <th className="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">النوع</th>
-                          <th className="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">المساحة</th>
-                          <th className="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">العميل</th>
-                          <th className="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest text-left">السعر الداخلي</th>
-                          <th className="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest text-left">سعر المندوب</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-50">
-                        {settingsPreviewData.flatMap(b => b.units)
-                          .filter(u => !searchTerm || u.category === searchTerm || u.id.includes(searchTerm))
-                          .map(unit => (
-                          <tr key={unit.id} className="hover:bg-slate-50/50 transition-colors group cursor-pointer" onClick={() => openUnitModal(unit, { fromSettingsPreview: true })}>
-                            <td className="p-6 font-black text-slate-800">وحدة {unit.id}</td>
-                            <td className="p-6">
-                              <span className={`px-3 py-1 rounded-lg text-[10px] font-black ${unit.unitType === 'ركن' ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-700'}`}>
-                                {unit.unitType}
-                              </span>
-                            </td>
-                            <td className="p-6 font-bold text-slate-600">{unit.area} م²</td>
-                            <td className="p-6 font-bold text-slate-600">
-                              {unit.customerName || <span className="opacity-20">-</span>}
-                            </td>
-                            <td className="p-6 text-left font-black text-primary tabular-nums text-lg">
-                              {editingUnitIdInTable === unit.id ? (
-                                <div className="flex items-center gap-2">
-                                  <input 
-                                    type="number"
-                                    step={1000}
-                                    className="w-32 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 font-black text-sm text-slate-800 outline-none"
-                                    value={tempPriceInTable}
-                                    onChange={(e) => setTempPriceInTable(e.target.value)}
-                                    autoFocus
-                                    onClick={(e) => e.stopPropagation()}
-                                  />
-                                  <button 
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      const val = Number(tempPriceInTable);
-                                      if (!isNaN(val)) {
-                                        void updateUnitPrice(unit.id, val);
-                                        setEditingUnitIdInTable(null);
-                                      }
-                                    }}
-                                    className="p-1 px-3 bg-primary text-white rounded-lg text-xs font-bold"
-                                  >حفظ</button>
-                                  <button 
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setEditingUnitIdInTable(null);
-                                    }}
-                                    className="p-1 px-3 bg-slate-100 text-slate-500 rounded-lg text-xs font-bold hover:bg-slate-200"
-                                  >إلغاء</button>
-                                </div>
-                              ) : (
-                                <div className="flex items-center justify-end gap-2 group/price min-w-[200px]">
-                                  <span className="opacity-0 group-hover/price:opacity-100 transition-opacity">
-                                    <button 
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        setEditingUnitIdInTable(unit.id);
-                                        setTempPriceInTable(unit.price || 0);
-                                      }}
-                                      className="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg "
-                                    >
-                                      <Settings size={14} />
-                                    </button>
-                                  </span>
-                                  <span>{(unit.price || 0).toLocaleString()} <span className="text-[10px] opacity-40">IQD</span></span>
-                                </div>
-                              )}
-                            </td>
-                            <td className="p-6 text-left font-black text-emerald-700 tabular-nums text-lg">
-                              {editingEmployeePriceUnitId === unit.id ? (
-                                <div className="flex items-center gap-2">
-                                  <input
-                                    type="number"
-                                    step={1000}
-                                    className="w-32 bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 font-black text-sm text-slate-800 outline-none"
-                                    value={tempEmployeePriceInTable}
-                                    onChange={(e) => setTempEmployeePriceInTable(e.target.value)}
-                                    autoFocus
-                                    onClick={(e) => e.stopPropagation()}
-                                  />
-                                  <button
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      const val = Number(tempEmployeePriceInTable);
-                                      if (!isNaN(val)) {
-                                        void updateUnitEmployeePrice(unit.id, val);
-                                        setEditingEmployeePriceUnitId(null);
-                                      }
-                                    }}
-                                    className="p-1 px-3 bg-primary text-white rounded-lg text-xs font-bold"
-                                  >حفظ</button>
-                                  <button
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setEditingEmployeePriceUnitId(null);
-                                    }}
-                                    className="p-1 px-3 bg-slate-100 text-slate-500 rounded-lg text-xs font-bold hover:bg-slate-200"
-                                  >إلغاء</button>
-                                </div>
-                              ) : (
-                                <div className="flex items-center justify-end gap-2 group/emp-price min-w-[200px]">
-                                  <span className="opacity-0 group-hover/emp-price:opacity-100 transition-opacity">
-                                    <button
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        setEditingEmployeePriceUnitId(unit.id);
-                                        setTempEmployeePriceInTable(unit.employeePrice || 0);
-                                      }}
-                                      className="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-lg "
-                                    >
-                                      <Settings size={14} />
-                                    </button>
-                                  </span>
-                                  <span>
-                                    {(unit.employeePrice ?? 0).toLocaleString()}{' '}
-                                    <span className="text-[10px] opacity-40">IQD</span>
-                                  </span>
-                                </div>
-                              )}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                  <div className="p-4 border-t border-slate-50 text-center bg-slate-50/30">
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest italic flex items-center justify-center gap-2">
-                       <Save size={12} /> اضغط «حفظ التغييرات» لتطبيق الأسعار والمساحات وحفظها على الخادم
-                    </p>
-                  </div>
-                </div>
+              <motion.div key="settings" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.02 }} className="h-full min-h-0">
+                <ZoneSettingsPanel
+                  zoneLabel={activeZone.labelAr}
+                  loaded={zoneSettings !== null}
+                  onServer={settingsOnServer}
+                  draft={draftSettings}
+                  setDraft={setDraftSettings}
+                  draftPublic={draftPublicSettings}
+                  setDraftPublic={setDraftPublicSettings}
+                  dirty={settingsDirty}
+                  saving={settingsSaveLoading}
+                  onSave={handleSaveProjectSettings}
+                  onDiscard={() => {
+                    if (zoneSettings) setDraftSettings(cloneZoneSettings(zoneSettings))
+                    setDraftPublicSettings(publicSettings)
+                  }}
+                >
+                  <ZonesManager activeMapId={activeMapId} onSwitchZone={handleZoneChange} />
+                </ZoneSettingsPanel>
               </motion.div>
             ) : (
-              <motion.div key="map" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className={`h-full flex flex-col md:flex-row overflow-visible min-h-0 min-w-0 ${isFullscreen ? 'p-0 gap-0' : 'p-6 gap-6'}`}>
-                <div className={`flex-1 min-w-0 bg-white ${isFullscreen ? 'rounded-0' : 'rounded-[40px] border border-slate-200 shadow-2xl'} overflow-visible relative flex flex-col min-h-0`}>
-                  <div className={`p-6 border-b border-slate-100 flex justify-between items-center bg-white/80 backdrop-blur-md z-10 ${isFullscreen ? 'sticky top-0' : ''}`}>
-                    <div>
-                      <h3 className="font-black text-slate-800 text-lg">{activeZone.titleAr}</h3>
+              <motion.div key="map" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className={`h-full flex flex-col xl:flex-row overflow-y-auto xl:overflow-visible min-h-0 min-w-0 ${isFullscreen ? 'p-0 gap-0' : 'p-2 gap-3 md:p-6 md:gap-6'}`}>
+                {/* Below xl: map keeps most of the screen, details panel scrolls below it */}
+                <div className={`flex-1 min-w-0 bg-white ${isFullscreen ? 'rounded-0' : 'rounded-2xl md:rounded-[40px] border border-slate-200 shadow-2xl'} overflow-visible relative flex flex-col min-h-[70dvh] xl:min-h-0`}>
+                  <div className={`p-3 md:p-6 gap-3 border-b border-slate-100 flex justify-between items-center bg-white/80 backdrop-blur-md z-10 ${isFullscreen ? 'sticky top-0' : ''}`}>
+                    <div className="min-w-0">
+                      <h3 className="font-black text-slate-800 text-base md:text-lg truncate">{activeZone.titleAr}</h3>
                       <p className="text-[10px] font-bold text-slate-400 tracking-widest">مدينة شط العرب السكنية</p>
                     </div>
                     <div className="flex gap-4 items-center">
                       <button 
                         onClick={() => setIsFullscreen(!isFullscreen)}
-                        className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-black shadow-lg hover:shadow-slate-200 transition-all"
+                        className="shrink-0 flex items-center gap-2 px-3 md:px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-black shadow-lg hover:shadow-slate-200 transition-all"
                       >
                         {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
                         <span>{isFullscreen ? 'تصغير' : 'ملء الشاشة'}</span>
@@ -1375,12 +1010,24 @@ export default function App() {
                   </div>
                 </div>
                 {!isFullscreen && (
-                  <div className="w-80 flex flex-col gap-6">
-                  <div className="bg-white rounded-[32px] p-6 shadow-xl border border-slate-200">
+                  <div className="w-full xl:w-80 shrink-0 flex flex-col md:flex-row xl:flex-col gap-3 md:gap-6">
+                  <div className="md:flex-1 xl:flex-none bg-white rounded-2xl md:rounded-[32px] p-4 md:p-6 shadow-xl border border-slate-200">
                     <div className="flex items-center gap-3 border-b border-slate-100 pb-3 mb-4">
                       <Info className="text-primary" size={18} />
                       <span className="font-black text-sm">تفاصيل المنطقة</span>
                     </div>
+                    {isAdmin && selectedPlotIdsOnMap.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setUnitsPreselect([...selectedPlotIdsOnMap])
+                          setView('units')
+                        }}
+                        className="mb-4 w-full flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-black text-white hover:opacity-90"
+                      >
+                        <ListChecks size={16} /> إجراءات جماعية على {selectedPlotIdsOnMap.length} وحدة
+                      </button>
+                    )}
                     {mapFocusedUnit ? (
                       <div className="space-y-3 text-slate-700">
                         <div className="rounded-2xl border border-slate-100 bg-slate-50 p-3">
@@ -1421,7 +1068,7 @@ export default function App() {
                       </div>
                     )}
                   </div>
-                  <div className="bg-slate-900 rounded-[32px] p-6 text-white shadow-2xl relative overflow-hidden grow flex flex-col">
+                  <div className="bg-slate-900 rounded-2xl md:rounded-[32px] p-4 md:p-6 text-white shadow-2xl relative overflow-hidden grow flex flex-col">
                     <Building2 className="absolute -bottom-6 -left-6 opacity-10" size={120} />
                     <h4 className="text-lg font-black mb-4">ملخص {activeZone.labelAr}</h4>
                     <div className="space-y-4 relative z-10 flex-1">
@@ -1454,10 +1101,10 @@ export default function App() {
 
       <AnimatePresence>
         {selectedUnit && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-md">
-            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="relative bg-white w-full max-w-lg rounded-[40px] p-10 shadow-2xl flex flex-col gap-6 overflow-y-auto max-h-[90vh]">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-slate-900/60 backdrop-blur-md">
+            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }} className="relative bg-white w-full max-w-lg rounded-3xl sm:rounded-[40px] p-5 sm:p-10 shadow-2xl flex flex-col gap-6 overflow-y-auto max-h-[90dvh]">
               <div className="flex justify-between items-start">
-                <div><h3 className="text-3xl font-black text-slate-900">وحدة {selectedUnit.number}</h3><p className="text-slate-400 font-bold flex items-center gap-2 mt-1 px-1 tracking-tight">بلوك {selectedUnit.block}</p></div>
+                <div><h3 className="text-2xl sm:text-3xl font-black text-slate-900">وحدة {selectedUnit.number}</h3><p className="text-slate-400 font-bold flex items-center gap-2 mt-1 px-1 tracking-tight">بلوك {selectedUnit.block}</p></div>
                 <div className={`px-4 py-2 rounded-2xl text-[10px] font-black uppercase tracking-widest ${
                   selectedUnit.status === UnitStatus.SOLD ? 'bg-red-100 text-red-800' :
                   selectedUnit.status === UnitStatus.RESERVED ? 'bg-amber-100 text-amber-700' :
@@ -1476,114 +1123,11 @@ export default function App() {
                   }
                 />
                 <DetailRow label="النوع" value={selectedUnit.unitType || 'عادي'} />
-                <DetailRow label="المساحة" value={`${selectedUnit.area || 200} م²`} />
+                <DetailRow label="المساحة" value={selectedUnit.area != null ? `${selectedUnit.area} م²` : 'غير محددة'} />
                 {isAdmin && (
                   <DetailRow label="الحالة" value={unitStatusDetailAr(selectedUnit.status, isAdmin)} />
                 )}
-                {isAdmin ? (
-                  <>
-                    <div className="space-y-1 relative group col-span-2">
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none">السعر الداخلي</p>
-                      {isEditingPrice ? (
-                        <div className="flex items-center gap-2 mt-1">
-                          <input
-                            type="number"
-                            step={1000}
-                            className="w-full bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 font-black text-sm text-slate-800 outline-none focus:ring-2 focus:ring-primary/20"
-                            value={tempPrice}
-                            onChange={(e) => setTempPrice(e.target.value)}
-                            autoFocus
-                          />
-                          <button
-                            onClick={() => {
-                              const val = Number(tempPrice);
-                              if (!isNaN(val)) {
-                                void updateUnitPrice(selectedUnit.id, val);
-                                setIsEditingPrice(false);
-                                setSelectedUnit({ ...selectedUnit, price: val });
-                              }
-                            }}
-                            className="p-1 px-3 bg-primary text-white rounded-lg text-xs font-bold shadow-sm hover:bg-primary transition-colors"
-                          >حفظ</button>
-                          <button
-                            onClick={() => setIsEditingPrice(false)}
-                            className="p-1 px-3 bg-slate-100 text-slate-500 rounded-lg text-xs font-bold hover:bg-slate-200 transition-colors"
-                          >إلغاء</button>
-                        </div>
-                      ) : (
-                        <div className="flex items-center justify-between group">
-                          <p className="text-lg font-black text-slate-800 leading-tight tracking-tight">
-                            {selectedUnit.price != null && !Number.isNaN(selectedUnit.price) ? (
-                              <>
-                                {selectedUnit.price.toLocaleString()}{' '}
-                                <span className="text-[10px] opacity-40">IQD</span>
-                              </>
-                            ) : (
-                              <span className="text-slate-400">—</span>
-                            )}
-                          </p>
-                          <button
-                            onClick={() => {
-                              setTempPrice(selectedUnit.price || 0);
-                              setIsEditingPrice(true);
-                            }}
-                            className="opacity-0 group-hover:opacity-100 transition-opacity p-1 text-primary hover:bg-primary/10 rounded-md text-[10px] font-bold"
-                          >تعديل</button>
-                        </div>
-                      )}
-                    </div>
-                    <div className="space-y-1 relative group col-span-2">
-                      <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none">سعر المندوب</p>
-                      {isEditingEmployeePrice ? (
-                        <div className="flex items-center gap-2 mt-1">
-                          <input
-                            type="number"
-                            step={1000}
-                            className="w-full bg-slate-100 border border-slate-200 rounded-lg px-2 py-1 font-black text-sm text-slate-800 outline-none focus:ring-2 focus:ring-primary/20"
-                            value={tempEmployeePrice}
-                            onChange={(e) => setTempEmployeePrice(e.target.value)}
-                            autoFocus
-                          />
-                          <button
-                            onClick={() => {
-                              const val = Number(tempEmployeePrice);
-                              if (!isNaN(val)) {
-                                void updateUnitEmployeePrice(selectedUnit.id, val);
-                                setIsEditingEmployeePrice(false);
-                                setSelectedUnit({ ...selectedUnit, employeePrice: val });
-                              }
-                            }}
-                            className="p-1 px-3 bg-primary text-white rounded-lg text-xs font-bold shadow-sm hover:bg-primary transition-colors"
-                          >حفظ</button>
-                          <button
-                            onClick={() => setIsEditingEmployeePrice(false)}
-                            className="p-1 px-3 bg-slate-100 text-slate-500 rounded-lg text-xs font-bold hover:bg-slate-200 transition-colors"
-                          >إلغاء</button>
-                        </div>
-                      ) : (
-                        <div className="flex items-center justify-between group">
-                          <p className="text-lg font-black text-slate-800 leading-tight tracking-tight">
-                            {selectedUnit.employeePrice != null && !Number.isNaN(selectedUnit.employeePrice) ? (
-                              <>
-                                {selectedUnit.employeePrice.toLocaleString()}{' '}
-                                <span className="text-[10px] opacity-40">IQD</span>
-                              </>
-                            ) : (
-                              <span className="text-slate-400">—</span>
-                            )}
-                          </p>
-                          <button
-                            onClick={() => {
-                              setTempEmployeePrice(selectedUnit.employeePrice || 0);
-                              setIsEditingEmployeePrice(true);
-                            }}
-                            className="opacity-0 group-hover:opacity-100 transition-opacity p-1 text-primary hover:bg-primary/10 rounded-md text-[10px] font-bold"
-                          >تعديل</button>
-                        </div>
-                      )}
-                    </div>
-                  </>
-                ) : (
+                {!isAdmin && (
                   <div className="space-y-1 col-span-2">
                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none">السعر</p>
                     <p className="text-2xl font-black text-primary leading-tight tracking-tight">
@@ -1600,8 +1144,17 @@ export default function App() {
                 )}
               </div>
 
+              {isAdmin && (
+                <UnitAdminFields
+                  unit={selectedUnit}
+                  mapId={activeMapId}
+                  categories={Object.keys(zoneSettings?.categories ?? {})}
+                  publicSettings={publicSettings}
+                />
+              )}
+
               {(() => {
-                const planImages = getUnitPlanImageUrls(selectedUnit.category, selectedUnit.unitType);
+                const planImages = getUnitPlanImageUrls(selectedUnit, publicSettings);
                 return planImages ? <UnitPlanGallery images={planImages} /> : null;
               })()}
 
@@ -1629,7 +1182,7 @@ export default function App() {
                   <div>
                     <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-2">مدة الحجز المبدئي (ساعة)</label>
                     <div className="flex gap-2">
-                       {[24, 48, 72].map(hours => (
+                       {(zoneSettings?.reservationOptions ?? [24, 48, 72]).map(hours => (
                          <button 
                            key={hours}
                            onClick={() => setReservationDuration(hours)}
@@ -1638,51 +1191,6 @@ export default function App() {
                        ))}
                     </div>
                   </div>
-                </div>
-              ) : isAdmin && selectedUnit.status === UnitStatus.SOLD ? (
-                <div className="space-y-4 bg-red-50 p-6 rounded-3xl border border-red-200">
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[10px] font-black text-red-700 uppercase tracking-widest">اسم الحاجز</span>
-                    <span className="text-lg font-black text-red-900">{selectedUnit.customerName || 'غير محدد'}</span>
-                  </div>
-                  {selectedUnit.note && (
-                    <div className="flex flex-col gap-1">
-                      <span className="text-[10px] font-black text-red-700 uppercase tracking-widest">الملاحظات</span>
-                      <p className="text-sm font-medium text-red-900 leading-relaxed">{selectedUnit.note}</p>
-                    </div>
-                  )}
-                </div>
-              ) : isAdmin && selectedUnit.status === UnitStatus.EMPLOYEE_RESERVED ? (
-                <div className="space-y-4 bg-violet-50 p-6 rounded-3xl border border-violet-200">
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[10px] font-black text-violet-700 uppercase tracking-widest">حجز للموظف</span>
-                    <span className="text-lg font-black text-violet-900">{selectedUnit.customerName || 'غير محدد'}</span>
-                  </div>
-                  {selectedUnit.note && (
-                    <div className="flex flex-col gap-1">
-                      <span className="text-[10px] font-black text-violet-700 uppercase tracking-widest">الملاحظات</span>
-                      <p className="text-sm font-medium text-violet-900 leading-relaxed">{selectedUnit.note}</p>
-                    </div>
-                  )}
-                </div>
-              ) : isAdmin ? (
-                <div className="space-y-4 bg-amber-50 p-6 rounded-3xl border border-amber-200">
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[10px] font-black text-amber-800 uppercase tracking-widest">اسم الحاجز</span>
-                    <span className="text-lg font-black text-amber-900">{selectedUnit.customerName || 'غير محدد'}</span>
-                  </div>
-                  {selectedUnit.status === UnitStatus.RESERVED && selectedUnit.reservedUntil && (
-                     <div className="flex flex-col gap-1">
-                        <span className="text-[10px] font-black text-amber-600 uppercase tracking-widest">ينتهي الحجز في</span>
-                        <span className="text-sm font-bold text-amber-700">{new Date(selectedUnit.reservedUntil).toLocaleString('ar-IQ')}</span>
-                     </div>
-                  )}
-                  {selectedUnit.note && (
-                    <div className="flex flex-col gap-1">
-                      <span className="text-[10px] font-black text-amber-800 uppercase tracking-widest">الملاحظات</span>
-                      <p className="text-sm font-medium text-amber-900 leading-relaxed">{selectedUnit.note}</p>
-                    </div>
-                  )}
                 </div>
               ) : null}
 
@@ -1715,6 +1223,16 @@ export default function App() {
                     >حجز للموظف</button>
                     </>
                   ) : (
+                    <>
+                    {selectedUnit.status !== UnitStatus.SOLD && (
+                      <button
+                        onClick={() => {
+                          void confirmAsSold(selectedUnit.id);
+                          setSelectedUnit(null);
+                        }}
+                        className="w-full py-4 rounded-3xl bg-red-600 text-white font-black text-base shadow-xl shadow-red-900/25 hover:bg-red-700 transition-all"
+                      >تحويل إلى حجز نهائي</button>
+                    )}
                     <button
                       onClick={() => {
                         void handleBooking(selectedUnit.id, UnitStatus.AVAILABLE);
@@ -1722,6 +1240,7 @@ export default function App() {
                       }}
                       className="w-full py-5 rounded-3xl bg-slate-100 text-slate-700 font-black text-lg hover:bg-slate-200 transition-all"
                     >إلغاء الحجز</button>
+                    </>
                   )
                 )}
                 <button
@@ -1729,8 +1248,6 @@ export default function App() {
                     setSelectedUnit(null);
                     setBookingName('');
                     setBookingNote('');
-                    setIsEditingPrice(false);
-                    setIsEditingEmployeePrice(false);
                   }}
                   className="py-2 text-slate-400 text-[10px] font-black uppercase tracking-widest hover:text-slate-900 transition-colors"
                 >
@@ -1751,17 +1268,6 @@ export default function App() {
         confirmLoading={signOutActionLoading}
         onConfirm={() => void handleConfirmSignOut()}
         onCancel={() => setSignOutConfirmOpen(false)}
-      />
-      <ConfirmDialog
-        open={resetDefaultsConfirmOpen}
-        title="استعادة الإعدادات الافتراضية"
-        message="سيتم تحديث أسعار ومساحات الفئات A/B/C في الخريطة الحالية بالقيم الافتراضية."
-        confirmLabel="استعادة"
-        cancelLabel="إلغاء"
-        confirmVariant="amber"
-        confirmLoading={resetDefaultsLoading}
-        onConfirm={() => void handleConfirmResetDefaults()}
-        onCancel={() => setResetDefaultsConfirmOpen(false)}
       />
       <EditEmployeeModal
         employee={editingEmployee}
@@ -1851,12 +1357,13 @@ function ZoneTabBar({
   loading?: boolean
   onChange: (id: MapZoneId) => void
 }) {
+  const zones = useZonesStore((s) => s.zones)
   return (
     <div
       className="flex items-center gap-2 bg-slate-100 rounded-xl p-1 border border-slate-200 shrink-0"
       aria-busy={loading}
     >
-      {MAP_ZONES.map((zone) => (
+      {zones.map((zone) => (
         <button
           key={zone.id}
           type="button"
@@ -1886,7 +1393,7 @@ function FilterTab({ children, active, onClick }: any) {
 
 function StatCard({ label, value, icon, sub }: any) {
   return (
-    <div className="bg-white p-6 rounded-[32px] border border-slate-200 shadow-sm flex flex-col gap-2 transition-all hover:shadow-md">
+    <div className="bg-white p-4 md:p-6 rounded-3xl md:rounded-[32px] border border-slate-200 shadow-sm flex flex-col gap-2 transition-all hover:shadow-md min-w-0">
       <div className="flex items-center justify-between"><span className="text-slate-400 text-[10px] font-black uppercase tracking-widest">{label}</span><div className="p-3 bg-slate-50 rounded-2xl group-hover:bg-white transition-colors">{icon}</div></div>
       <div className="flex flex-col"><span className="text-3xl font-black text-slate-900 leading-none">{value}</span><span className="text-[10px] text-slate-400 font-bold mt-1 tracking-tight">{sub}</span></div>
     </div>
@@ -1986,7 +1493,7 @@ function EditEmployeeModal({
       <form
         onSubmit={submit}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-white rounded-[32px] border border-slate-200 shadow-2xl p-8 space-y-5"
+        className="w-full max-w-md bg-white rounded-3xl sm:rounded-[32px] border border-slate-200 shadow-2xl p-5 sm:p-8 space-y-5"
       >
         <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
           <div className="p-2 bg-primary/10 rounded-2xl text-primary">
@@ -2080,7 +1587,7 @@ function AddEmployeeForm({ onCreated }: { onCreated: () => void }) {
   return (
     <form
       onSubmit={submit}
-      className="bg-white rounded-[32px] border border-slate-200 shadow-sm p-8 space-y-5"
+      className="bg-white rounded-3xl md:rounded-[32px] border border-slate-200 shadow-sm p-5 md:p-8 space-y-5"
     >
       <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
         <div className="p-2 bg-primary/10 rounded-2xl text-primary">

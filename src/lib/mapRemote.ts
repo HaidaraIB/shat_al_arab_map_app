@@ -11,6 +11,7 @@ import {
   plotStateRowsFromMap,
   plotToRemotePatch,
   type PlotStateRow,
+  type PlotStateWrite,
 } from '../utils/mapSupabaseSync'
 
 let plotChannel: RealtimeChannel | null = null
@@ -71,7 +72,10 @@ export async function fetchRemoteMapBundle(mapId: MapZoneId): Promise<{
     plotStates = ((data ?? []) as PlotPublicRow[]).map(plotStateRowFromPublic)
   }
 
-  const design = mapRow?.data ? (mapRow.data as unknown as MapData) : null
+  // A row without a plots array (e.g. created only to store a zone label) falls back to the seed file.
+  const design = Array.isArray((mapRow?.data as { plots?: unknown } | undefined)?.plots)
+    ? (mapRow!.data as unknown as MapData)
+    : null
   return { design, plotStates, error: null }
 }
 
@@ -100,36 +104,24 @@ export async function reseedPlotStateRemote(map: MapData, mapId: MapZoneId): Pro
   return { error: error?.message ?? null }
 }
 
-/** Writes only price columns — never status/customer, so concurrent sales by other admins survive. */
-export async function upsertPlotPricesRemote(map: MapData, mapId: MapZoneId): Promise<{ error: string | null }> {
-  const supabase = getSupabase()
-  if (!supabase) return { error: 'Cloud backend is not configured' }
-  const rows = plotStateRowsFromMap(map, mapId).map(({ map_id, plot_id, price, employee_price }) => ({
-    map_id,
-    plot_id,
-    price,
-    employee_price,
-  }))
-  const { error } = await supabase.from('plot_state').upsert(rows, { onConflict: 'map_id,plot_id' })
-  return { error: error?.message ?? null }
-}
-
-export async function upsertPlotStateFromPlot(plot: Plot, mapId: MapZoneId): Promise<{ error: string | null }> {
-  const supabase = getSupabase()
-  if (!supabase) return { error: 'Cloud backend is not configured' }
-  const row = plotToRemotePatch(plot, mapId)
-  const { error } = await supabase.from('plot_state').upsert(row, { onConflict: 'map_id,plot_id' })
-  return { error: error?.message ?? null }
-}
-
-export async function upsertPlotStatesFromPlots(
+/**
+ * Writes only the listed columns for the given plots, so fields another admin changed
+ * concurrently (e.g. status while we bulk-edit prices) are not overwritten.
+ */
+export async function upsertPlotColumnsRemote(
   plots: Plot[],
   mapId: MapZoneId,
+  columns: readonly (keyof PlotStateWrite)[],
 ): Promise<{ error: string | null }> {
   const supabase = getSupabase()
   if (!supabase) return { error: 'Cloud backend is not configured' }
   if (plots.length === 0) return { error: null }
-  const rows = plots.map((p) => plotToRemotePatch(p, mapId))
+  const rows = plots.map((p) => {
+    const full = plotToRemotePatch(p, mapId)
+    const row: Partial<PlotStateWrite> & Pick<PlotStateWrite, 'map_id' | 'plot_id'> = { map_id: full.map_id, plot_id: full.plot_id }
+    for (const c of columns) (row as Record<string, unknown>)[c] = full[c]
+    return row
+  })
   const { error } = await supabase.from('plot_state').upsert(rows, { onConflict: 'map_id,plot_id' })
   return { error: error?.message ?? null }
 }
@@ -171,6 +163,7 @@ export function subscribePlotStateRealtime(
 
 export async function fetchSeedMapFromPublic(mapId: MapZoneId): Promise<MapData | null> {
   const zone = getZoneConfig(mapId)
+  if (!zone.publicFile) return null // admin-created zone: no seed file
   try {
     const res = await fetch(publicMapUrlForFile(zone.publicFile), { cache: 'no-store' })
     if (!res.ok) return null

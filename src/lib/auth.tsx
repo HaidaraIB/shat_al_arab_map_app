@@ -180,10 +180,10 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
   if (!isSupabaseConfigured()) {
     return (
       <div
-        className="min-h-screen flex flex-col items-center justify-center gap-6 bg-slate-100 p-8"
+        className="min-h-dvh flex flex-col items-center justify-center gap-6 bg-slate-100 p-4 sm:p-8"
         dir="rtl"
       >
-        <div className="max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-xl text-center space-y-3 w-full">
+        <div className="max-w-md rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xl text-center space-y-3 w-full">
           <h1 className="text-lg font-black text-slate-900">النظام السحابي غير مُضبط</h1>
           <p className="text-sm text-slate-600 leading-relaxed">
             أضف <code className="rounded bg-slate-100 px-1">VITE_SUPABASE_URL</code> و{' '}
@@ -220,8 +220,8 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
 function PendingActivation() {
   const { signOut } = useAuth()
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-6 bg-slate-100 p-8" dir="rtl">
-      <div className="max-w-md w-full rounded-3xl border border-slate-200 bg-white p-8 shadow-xl text-center space-y-4">
+    <div className="min-h-dvh flex flex-col items-center justify-center gap-6 bg-slate-100 p-4 sm:p-8" dir="rtl">
+      <div className="max-w-md w-full rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xl text-center space-y-4">
         <h1 className="text-lg font-black text-slate-900">الحساب غير مفعّل</h1>
         <p className="text-sm text-slate-600 leading-relaxed">
           حسابك بانتظار تفعيل المدير. تواصل مع الإدارة لتفعيل الوصول.
@@ -255,10 +255,10 @@ function ProfileNotReady() {
 
   return (
     <div
-      className="min-h-screen flex flex-col items-center justify-center gap-6 bg-slate-100 p-8"
+      className="min-h-dvh flex flex-col items-center justify-center gap-6 bg-slate-100 p-4 sm:p-8"
       dir="rtl"
     >
-      <div className="max-w-lg w-full rounded-3xl border border-amber-200 bg-amber-50 p-8 space-y-4">
+      <div className="max-w-lg w-full rounded-3xl border border-amber-200 bg-amber-50 p-6 sm:p-8 space-y-4">
         <h1 className="text-lg font-black text-amber-900 text-center">الملف الشخصي غير جاهز</h1>
         {isNotFound ? (
           <p className="text-sm text-amber-900 leading-relaxed text-center">
@@ -331,11 +331,11 @@ function LoginScreen() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100 p-6" dir="rtl">
+    <div className="min-h-dvh flex items-center justify-center bg-slate-100 p-4 sm:p-6" dir="rtl">
       <div className="flex w-full max-w-md flex-col items-stretch gap-6">
       <form
         onSubmit={submit}
-        className="w-full space-y-5 rounded-[32px] border border-slate-200 bg-white p-10 shadow-2xl"
+        className="w-full space-y-5 rounded-3xl sm:rounded-[32px] border border-slate-200 bg-white p-6 sm:p-10 shadow-2xl"
       >
         <div className="text-center space-y-1">
           <h1 className="text-2xl font-black text-slate-900">شط العرب</h1>

@@ -6,13 +6,18 @@ import { polygonBounds } from './geometry'
 import { toolbarGridDimensions } from './blockToolbarGrid'
 import { resolvePlotUnitType } from './plotCornerDetection'
 
-type CategoryPricingConfig = {
+export type CategoryPricingConfig = {
   basePrice: number
   baseEmployeePrice: number
   baseArea: number
   cornerPremium: number
   cornerAreaBonus: number
 }
+
+export type CategoryConfigs = Record<string, CategoryPricingConfig>
+
+/** Which units a category-template change is written to. */
+export type TemplateApplyScope = 'following' | 'available' | 'all' | 'none'
 
 function parseMetaNum(v: unknown): number | null {
   if (typeof v === 'number' && Number.isFinite(v)) return v
@@ -23,7 +28,7 @@ function parseMetaNum(v: unknown): number | null {
   return null
 }
 
-function categoryDefaults(
+export function categoryDefaults(
   cfg: CategoryPricingConfig,
   isCorner: boolean,
 ): { price: number; employeePrice: number; area: number } {
@@ -35,69 +40,83 @@ function categoryDefaults(
   }
 }
 
-/** Fills missing price/area from category rules without overwriting plot-specific values. */
-export function enrichMapDataFromCategoryConfigs(
-  map: MapData,
-  configs: Record<'A' | 'B' | 'C', CategoryPricingConfig>,
-): MapData {
+function plotCategoryAndCorner(map: MapData, plot: Plot): { cat: string | undefined; isCorner: boolean } {
+  const mapBlock = map.blocks.find((b) => b.id === plot.blockId)
+  return {
+    cat: resolvePlotCategory(plot, mapBlock, effectiveBlockLabel(map, plot.blockId)),
+    isCorner: resolvePlotUnitType(plot, mapBlock) === 'ركن',
+  }
+}
+
+/** Fills missing price/area from category rules without overwriting plot-specific values (display only). */
+export function enrichMapDataFromCategoryConfigs(map: MapData, configs: CategoryConfigs): MapData {
   return {
     ...map,
     plots: map.plots.map((plot) => {
-      const mapBlock = map.blocks.find((b) => b.id === plot.blockId)
-      const blockDisplay = effectiveBlockLabel(map, plot.blockId)
-      const cat = resolvePlotCategory(plot, mapBlock, blockDisplay)
+      const { cat, isCorner } = plotCategoryAndCorner(map, plot)
       if (!cat || !configs[cat]) return plot
-
       const meta = { ...(plot.meta ?? {}) } as Record<string, unknown>
-      const isCorner = resolvePlotUnitType(plot, mapBlock) === 'ركن'
       const defaults = categoryDefaults(configs[cat], isCorner)
-      const price = parseMetaNum(meta.price)
-      const employeePrice = parseMetaNum(meta.employeePrice)
-      const area = parseMetaNum(meta.area)
-
       return {
         ...plot,
         meta: {
           ...meta,
-          category: meta.category ?? cat,
-          price: price ?? defaults.price,
-          employeePrice: employeePrice ?? defaults.employeePrice,
-          area: area ?? defaults.area,
+          price: parseMetaNum(meta.price) ?? defaults.price,
+          employeePrice: parseMetaNum(meta.employeePrice) ?? defaults.employeePrice,
+          area: parseMetaNum(meta.area) ?? defaults.area,
         },
       }
     }),
   }
 }
 
-/** Applies category rules to every matching plot (used when saving settings). */
-export function applyCategoryConfigsToMap(
+const TEMPLATE_FIELDS = ['price', 'employeePrice', 'area'] as const
+
+/** Values within 1 IQD / 1 m² count as equal (corner prices are computed with a float multiplier). */
+function sameValue(a: number | null, b: number | null): boolean {
+  return a != null && b != null && Math.abs(a - b) < 1
+}
+
+/**
+ * Writes category template values to units. Scope:
+ *   following — per field, only where the unit still holds the previous template value
+ *               (fields an admin set by hand on that unit are kept)
+ *   available — every field of available units
+ *   all       — every field of every unit in the category
+ *   none      — nothing (template saved for later use only)
+ * `onlyIds` restricts to a selection. Returns the new map and the ids that changed.
+ */
+export function applyCategoryTemplates(
   map: MapData,
-  configs: Record<'A' | 'B' | 'C', CategoryPricingConfig>,
-): MapData {
-  return {
-    ...map,
-    plots: map.plots.map((plot) => {
-      const mapBlock = map.blocks.find((b) => b.id === plot.blockId)
-      const blockDisplay = effectiveBlockLabel(map, plot.blockId)
-      const cat = resolvePlotCategory(plot, mapBlock, blockDisplay)
-      if (!cat || !configs[cat]) return plot
-
-      const meta = { ...(plot.meta ?? {}) } as Record<string, unknown>
-      const isCorner = resolvePlotUnitType(plot, mapBlock) === 'ركن'
-      const defaults = categoryDefaults(configs[cat], isCorner)
-
-      return {
-        ...plot,
-        meta: {
-          ...meta,
-          category: meta.category ?? cat,
-          price: defaults.price,
-          employeePrice: defaults.employeePrice,
-          area: defaults.area,
-        },
-      }
-    }),
-  }
+  next: CategoryConfigs,
+  prev: CategoryConfigs,
+  scope: TemplateApplyScope,
+  onlyIds?: ReadonlySet<string>,
+): { map: MapData; changedIds: string[] } {
+  const changedIds: string[] = []
+  if (scope === 'none') return { map, changedIds }
+  const plots = map.plots.map((plot) => {
+    if (onlyIds && !onlyIds.has(plot.id)) return plot
+    if (scope === 'available' && plot.status !== 'available') return plot
+    const { cat, isCorner } = plotCategoryAndCorner(map, plot)
+    if (!cat || !next[cat]) return plot
+    const meta = { ...(plot.meta ?? {}) } as Record<string, unknown>
+    const want = categoryDefaults(next[cat], isCorner)
+    const old = prev[cat] ? categoryDefaults(prev[cat], isCorner) : null
+    let changed = false
+    for (const f of TEMPLATE_FIELDS) {
+      const cur = parseMetaNum(meta[f])
+      const follows = cur == null || (old != null && sameValue(cur, old[f]))
+      if (scope === 'following' && !follows) continue
+      if (sameValue(cur, want[f])) continue
+      meta[f] = want[f]
+      changed = true
+    }
+    if (!changed) return plot
+    changedIds.push(plot.id)
+    return { ...plot, meta }
+  })
+  return { map: changedIds.length ? { ...map, plots } : map, changedIds }
 }
 
 /** Block title as shown on the map: marker label wins, then persisted `block.label`. */
@@ -111,17 +130,13 @@ export function effectiveBlockLabel(map: MapData, blockId: string): string {
   return blockId
 }
 
-function firstLatinClassificationLetter(label: string): 'A' | 'B' | 'C' | undefined {
+function firstLatinClassificationLetter(label: string): string | undefined {
   const m = label.trim().match(/^([A-Za-z])/)
-  if (!m) return undefined
-  const L = m[1]!.toUpperCase()
-  return L === 'A' || L === 'B' || L === 'C' ? L : undefined
+  return m ? m[1]!.toUpperCase() : undefined
 }
 
-function normalizeExplicitClassification(raw: string | undefined): 'A' | 'B' | 'C' | undefined {
-  if (!raw?.trim()) return undefined
-  const t = raw.trim().toUpperCase()
-  return t === 'A' || t === 'B' || t === 'C' ? t : undefined
+function normalizeCategory(raw: unknown): string | undefined {
+  return typeof raw === 'string' && raw.trim() ? raw.trim().toUpperCase() : undefined
 }
 
 /** Category when inserting a new plot: same rules as existing plots, with empty meta. */
@@ -129,28 +144,24 @@ export function categoryForNewPlotInBlock(
   map: MapData,
   mapBlock: MapBlock,
   blockId: string,
-): 'A' | 'B' | 'C' | undefined {
+): string | undefined {
   const display = effectiveBlockLabel(map, blockId)
   return resolvePlotCategory({ meta: {} } as Plot, mapBlock, display)
 }
 
-/** Category for dashboard + detail panel: block-level first, then plot meta. */
+/** Category: per-unit admin override, then block classification / title letter, then legacy plot meta. */
 export function resolvePlotCategory(
   plot: Plot,
   mapBlock: MapBlock | undefined,
   blockDisplayLabel: string,
-): 'A' | 'B' | 'C' | undefined {
-  const explicit = normalizeExplicitClassification(mapBlock?.classification)
-  if (explicit) return explicit
-
-  const fromTitle = firstLatinClassificationLetter(blockDisplayLabel)
-  if (fromTitle) return fromTitle
-
+): string | undefined {
   const meta = (plot.meta ?? {}) as Record<string, unknown>
-  const c = meta.category
-  if (c === 'A' || c === 'B' || c === 'C') return c
-
-  return undefined
+  return (
+    normalizeCategory(meta.categoryOverride) ??
+    normalizeCategory(mapBlock?.classification) ??
+    firstLatinClassificationLetter(blockDisplayLabel) ??
+    normalizeCategory(meta.category)
+  )
 }
 
 /** Matches on-map label + block title, e.g. "A6-23" for block A6 and unit text "23". */
@@ -180,7 +191,11 @@ export function plotToLegacyUnit(plot: Plot, map: MapData, mapBlock: MapBlock | 
     employeePrice: typeof meta.employeePrice === 'number' ? meta.employeePrice : undefined,
     area: typeof meta.area === 'number' ? meta.area : undefined,
     unitType: resolvePlotUnitType(plot, mapBlock),
+    unitTypeOverride:
+      meta.unitTypeOverride === 'ركن' || meta.unitTypeOverride === 'عادي' ? meta.unitTypeOverride : undefined,
     category,
+    categoryOverride: normalizeCategory(meta.categoryOverride),
+    images: Array.isArray(meta.images) ? (meta.images as unknown[]).filter((x): x is string => typeof x === 'string') : undefined,
     customerName: typeof meta.customerName === 'string' ? meta.customerName : undefined,
     note: typeof meta.note === 'string' ? meta.note : undefined,
     reservedAt: typeof meta.reservedAt === 'string' ? meta.reservedAt : undefined,

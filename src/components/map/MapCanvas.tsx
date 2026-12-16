@@ -49,7 +49,8 @@ import { ConfirmDialog } from './ConfirmDialog'
 import { Toolbar } from './Toolbar'
 import { VertexHandle } from './VertexHandle'
 import { useAuth } from '../../lib/auth'
-import { upsertPlotStatesFromPlots } from '../../lib/mapRemote'
+import { upsertPlotColumnsRemote } from '../../lib/mapRemote'
+import { UNIT_COLUMNS } from '../../utils/mapSupabaseSync'
 import { reloadMapFromServer } from '../../store/mapStore'
 import { useToast } from '../ui/Toast'
 
@@ -756,16 +757,65 @@ export function MapCanvas() {
     const wrapper = (api as any)?.instance?.wrapperComponent as HTMLDivElement | undefined
     if (!api || !wrapper) return
     const pad = 20
+    // Fit what is actually drawn: meta.width/height can be far smaller than the plots, and the sheet carries pan slack.
+    // Union of on-screen boxes of every svg child except the background rect, mapped back to sheet units (1 unit = 1px at scale 1).
+    let box = { x: 0, y: 0, w: sheet.width, h: sheet.height }
+    const svg = svgRef.current
+    const ts = api.instance?.state
+    if (svg && ts) {
+      const { scale: s0, positionX, positionY } = ts
+      const wr = wrapper.getBoundingClientRect()
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
+      for (let i = 1; i < svg.children.length; i++) {
+        const r = svg.children[i].getBoundingClientRect()
+        if (!r.width && !r.height) continue
+        minX = Math.min(minX, r.left); minY = Math.min(minY, r.top)
+        maxX = Math.max(maxX, r.right); maxY = Math.max(maxY, r.bottom)
+      }
+      if (maxX > minX && maxY > minY) {
+        box = {
+          x: (minX - wr.left - positionX) / s0,
+          y: (minY - wr.top - positionY) / s0,
+          w: (maxX - minX) / s0,
+          h: (maxY - minY) / s0,
+        }
+      }
+    }
     const usableW = Math.max(1, wrapper.clientWidth - pad * 2)
     const usableH = Math.max(1, wrapper.clientHeight - pad * 2)
-    const scale = Math.max(
-      0.03,
-      Math.min(64, Math.min(usableW / meta.width, usableH / meta.height)),
-    )
-    const x = (wrapper.clientWidth - meta.width * scale) / 2
-    const y = (wrapper.clientHeight - meta.height * scale) / 2
+    const scale = Math.max(0.03, Math.min(64, Math.min(usableW / box.w, usableH / box.h)))
+    const x = (wrapper.clientWidth - box.w * scale) / 2 - box.x * scale
+    const y = (wrapper.clientHeight - box.h * scale) / 2 - box.y * scale
     api.setTransform(x, y, scale, 220)
-  }, [meta.height, meta.width])
+    userMovedViewRef.current = false
+  }, [sheet.height, sheet.width])
+
+  // Keep the map fitted when its box resizes (fullscreen, rotation, sidebar) until the user pans/zooms it themselves.
+  const userMovedViewRef = useRef(false)
+  const stageRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = stageRef.current
+    if (!el) return
+    const ro = new ResizeObserver(() => {
+      if (!userMovedViewRef.current) fitViewRef.current()
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const markUserMovedView = useCallback(() => {
+    userMovedViewRef.current = true
+  }, [])
+
+  // Open on the whole map at any screen size (1:1 showed an empty corner on wide screens).
+  // Keyed on the loaded map's meta (new object per zone load), not on sheet size, so editing never yanks the view.
+  const fitViewRef = useRef(fitView)
+  fitViewRef.current = fitView
+  const hasPlots = map.plots.length > 0
+  useEffect(() => {
+    if (!hasPlots) return
+    const id = requestAnimationFrame(() => fitViewRef.current())
+    return () => cancelAnimationFrame(id)
+  }, [meta, hasPlots])
 
   const handleExportDisk = useCallback(() => {
     try {
@@ -2216,7 +2266,7 @@ export function MapCanvas() {
       const nextPlots = useMapStore
         .getState()
         .map.plots.filter((p) => selectedPlotIds.includes(p.id))
-      const { error } = await upsertPlotStatesFromPlots(nextPlots, activeMapId)
+      const { error } = await upsertPlotColumnsRemote(nextPlots, activeMapId, UNIT_COLUMNS.status)
       if (error) {
         for (const p of prevPlots) updatePlot(p.id, p)
         toast.error(`فشل مزامنة الحالة: ${error}`)
@@ -2323,7 +2373,7 @@ export function MapCanvas() {
         </div>
       )}
       {/* LTR: pan/zoom math + bounds match screen X; body RTL was mirroring layout and blocking one pan direction */}
-      <div className="map-zoom-stage absolute inset-0" dir="ltr">
+      <div ref={stageRef} className="map-zoom-stage absolute inset-0" dir="ltr">
         <TransformWrapper
           ref={transformRef}
           initialScale={1}
@@ -2331,7 +2381,9 @@ export function MapCanvas() {
           maxScale={64}
           smooth={false}
           limitToBounds={false}
-          centerOnInit
+          onPanningStart={markUserMovedView}
+          onWheelStart={markUserMovedView}
+          onPinchingStart={markUserMovedView}
           /* No post-pan / post-wheel snap-to “rest” animations — stay where you release */
           autoAlignment={{ disabled: true, sizeX: 0, sizeY: 0 }}
           panning={{
