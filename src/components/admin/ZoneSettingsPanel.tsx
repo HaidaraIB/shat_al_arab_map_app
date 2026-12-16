@@ -9,7 +9,7 @@ import {
   type ZoneSettings,
 } from '../../lib/zoneSettings'
 import { staticCategoryImages } from '../../utils/unitPlanImages'
-import { LoadingSpinner } from '../ui/LoadingIndicator'
+import { LoadingIndicator, LoadingSpinner } from '../ui/LoadingIndicator'
 import { useToast } from '../ui/Toast'
 import { ImagePicker } from './ImagePicker'
 
@@ -17,6 +17,8 @@ type Props = {
   zoneLabel: string
   /** false while loading or when loading failed (saving is blocked). */
   loaded: boolean
+  /** true only when loading actually failed; false + !loaded means still loading. */
+  loadFailed: boolean
   onServer: boolean
   draft: ZoneSettings
   setDraft: React.Dispatch<React.SetStateAction<ZoneSettings>>
@@ -44,6 +46,7 @@ const labelCls = 'text-[10px] font-black text-slate-400 uppercase tracking-wides
 export function ZoneSettingsPanel({
   zoneLabel,
   loaded,
+  loadFailed,
   onServer,
   draft,
   setDraft,
@@ -118,17 +121,22 @@ export function ZoneSettingsPanel({
             {saving ? <LoadingSpinner size="sm" className="border-white/30 border-t-white" /> : <Save size={16} />}
             <span>حفظ التغييرات</span>
           </button>
-          <button type="button" onClick={onDiscard} disabled={!dirty || saving} className="flex items-center gap-2 px-5 py-2.5 bg-slate-100 text-slate-600 rounded-2xl text-xs font-black hover:bg-slate-200 disabled:opacity-40">
+          <button type="button" onClick={onDiscard} disabled={!loaded || !dirty || saving} className="flex items-center gap-2 px-5 py-2.5 bg-slate-100 text-slate-600 rounded-2xl text-xs font-black hover:bg-slate-200 disabled:opacity-40">
             <Undo2 size={16} /> <span>تجاهل التعديلات</span>
           </button>
-          <button type="button" onClick={() => setDraft((d) => ({ ...d, categories: cloneCategories(DEFAULT_CATEGORIES) }))} className="flex items-center gap-2 px-5 py-2.5 bg-slate-100 text-slate-600 rounded-2xl text-xs font-black hover:bg-slate-200">
+          <button type="button" disabled={!loaded} onClick={() => setDraft((d) => ({ ...d, categories: cloneCategories(DEFAULT_CATEGORIES) }))} className="flex items-center gap-2 px-5 py-2.5 bg-slate-100 text-slate-600 rounded-2xl text-xs font-black hover:bg-slate-200 disabled:opacity-40">
             <RotateCcw size={16} /> <span>القوالب الافتراضية</span>
           </button>
         </div>
       </div>
 
-      {!loaded && (
+      {loadFailed && (
         <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-bold text-rose-800">تعذر تحميل إعدادات هذا الزون من الخادم — الحفظ معطّل حتى لا تُستبدل الإعدادات الحالية.</div>
+      )}
+      {!loaded && !loadFailed && (
+        <div className="py-16 flex justify-center">
+          <LoadingIndicator size="lg" message={`جاري تحميل إعدادات ${zoneLabel}…`} label={`جاري تحميل إعدادات ${zoneLabel}`} />
+        </div>
       )}
       {loaded && !onServer && (
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm font-bold text-amber-900 flex gap-3 items-start">
@@ -137,6 +145,8 @@ export function ZoneSettingsPanel({
         </div>
       )}
 
+      {/* Zone-specific form only once this zone's settings arrived (otherwise it showed the previous zone's values) */}
+      {loaded && (<>
       <p className="text-xs font-bold text-slate-500 leading-relaxed">
         القالب يُستخدم لملء قيم الوحدات. لكل وحدة سعرها ومساحتها وصورها الخاصة؛ عند الحفظ ستختار على أي وحدات تُطبَّق تغييرات القالب، والقيم التي عُدّلت يدويًا على وحدة معينة تبقى كما هي بشكل افتراضي.
       </p>
@@ -204,6 +214,7 @@ export function ZoneSettingsPanel({
           </select>
         </div>
       </section>
+      </>)}
 
       {children}
     </div>

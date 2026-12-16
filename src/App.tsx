@@ -83,6 +83,8 @@ export default function App() {
   const [zoneSettings, setZoneSettings] = useState<ZoneSettings | null>(null);
   const [draftSettings, setDraftSettings] = useState<ZoneSettings>(() => defaultZoneSettings());
   const [settingsOnServer, setSettingsOnServer] = useState(true);
+  /** Distinguishes a real load failure from "still loading" (both leave zoneSettings null). */
+  const [settingsLoadFailed, setSettingsLoadFailed] = useState(false);
   const [settingsNeedDerive, setSettingsNeedDerive] = useState(false);
   const [publicSettings, setPublicSettings] = useState<ZonePublicSettings>({ categoryImages: {} });
   const [draftPublicSettings, setDraftPublicSettings] = useState<ZonePublicSettings>({ categoryImages: {} });
@@ -150,9 +152,11 @@ export default function App() {
       return () => { cancelled = true }
     }
     setZoneSettings(null)
+    setSettingsLoadFailed(false)
     void fetchZoneSettings(activeMapId).then(({ settings, error }) => {
       if (cancelled) return
       if (error) {
+        setSettingsLoadFailed(true)
         toast.error(`تعذر تحميل إعدادات الزون: ${error}`)
         return
       }
@@ -957,6 +961,7 @@ export default function App() {
                 <ZoneSettingsPanel
                   zoneLabel={activeZone.labelAr}
                   loaded={zoneSettings !== null}
+                  loadFailed={settingsLoadFailed}
                   onServer={settingsOnServer}
                   draft={draftSettings}
                   setDraft={setDraftSettings}
@@ -1363,24 +1368,24 @@ function ZoneTabBar({
       className="flex items-center gap-2 bg-slate-100 rounded-xl p-1 border border-slate-200 shrink-0"
       aria-busy={loading}
     >
+      {/* While loading: no dimming and no extra spinner (it shifted the header); the selected pill pulses and
+          the map shows its own loading overlay. onChange already ignores clicks until loading finishes. */}
       {zones.map((zone) => (
         <button
           key={zone.id}
           type="button"
-          disabled={loading}
+          aria-disabled={loading}
+          aria-label={loading && activeMapId === zone.id ? `جاري تحميل ${zone.labelAr}` : undefined}
           onClick={() => onChange(zone.id)}
-          className={`px-4 py-1.5 rounded-lg text-[10px] font-black transition-all disabled:cursor-not-allowed disabled:opacity-60 ${
+          className={`px-4 py-1.5 rounded-lg text-[10px] font-black transition-all aria-disabled:cursor-wait ${
             activeMapId === zone.id
-              ? 'bg-slate-900 text-white shadow-md'
+              ? `bg-slate-900 text-white shadow-md ${loading ? 'animate-pulse' : ''}`
               : 'text-slate-400 hover:text-slate-600'
           }`}
         >
           {zone.labelAr}
         </button>
       ))}
-      {loading && (
-        <LoadingSpinner size="sm" className="mx-1" label="جاري تحميل الزون" />
-      )}
     </div>
   )
 }
