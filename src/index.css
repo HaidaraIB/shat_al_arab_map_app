@@ -6,6 +6,27 @@
   --color-primary: #4f46e5;
 }
 
+@layer base {
+  /* Tailwind v4 preflight resets buttons to cursor: default */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  summary,
+  label:has(input:not(:disabled)),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="color"]:not(:disabled),
+  input[type="file"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* Each field picks its direction from its first letter: Arabic flows RTL, English flows LTR */
+  input,
+  textarea {
+    unicode-bidi: plaintext;
+  }
+}
+
 body {
   direction: rtl;
   @apply bg-slate-50 text-slate-900 selection:bg-indigo-100 selection:text-indigo-900;

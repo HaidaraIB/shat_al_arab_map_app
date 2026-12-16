@@ -2108,6 +2108,7 @@ function AddEmployeeForm({ onCreated }: { onCreated: () => void }) {
           <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">البريد الإلكتروني</label>
           <input
             type="email"
+            dir="ltr"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -2120,11 +2121,12 @@ function AddEmployeeForm({ onCreated }: { onCreated: () => void }) {
           <div className="relative">
             <input
               type={showPassword ? 'text' : 'password'}
+              dir="ltr"
               required
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 ps-12 pe-4 py-3 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full rounded-xl border border-slate-200 pe-12 ps-4 py-3 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-primary/30"
               autoComplete="new-password"
             />
             <button

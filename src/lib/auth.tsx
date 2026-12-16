@@ -347,6 +347,7 @@ function LoginScreen() {
           <label className="block text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">البريد</label>
           <input
             type="email"
+            dir="ltr"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -359,10 +360,11 @@ function LoginScreen() {
           <div className="relative">
             <input
               type={showPassword ? 'text' : 'password'}
+              dir="ltr"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 ps-12 pe-4 py-3 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-primary/30"
+              className="w-full rounded-xl border border-slate-200 pe-12 ps-4 py-3 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-primary/30"
               autoComplete="current-password"
             />
             <button
