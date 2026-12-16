@@ -10,3 +10,6 @@ map.pdf
 zone3.pdf
 # Server-only; optional local test — never commit the token
 public/map-save-secret.txt
+
+# Supabase CLI local link cache (machine-specific)
+supabase/.temp/
