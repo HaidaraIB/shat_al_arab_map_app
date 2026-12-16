@@ -535,7 +535,7 @@ export function MapCanvas() {
         redo()
         return
       }
-      if (e.key === 'Delete') {
+      if (e.key === 'Delete' && isAdmin) {
         e.preventDefault()
         if (selectedPlotIds.length > 0) {
           deletePlots(selectedPlotIds)
@@ -560,7 +560,7 @@ export function MapCanvas() {
       window.removeEventListener('keyup', onKey)
       window.removeEventListener('blur', onBlur)
     }
-  }, [cancelDrawing, deletePlots, deleteSelectedComponents, redo, selectedPlotIds, undo])
+  }, [cancelDrawing, deletePlots, deleteSelectedComponents, isAdmin, redo, selectedPlotIds, undo])
 
   /** While Ctrl/Meta is held, infra hit targets exclude pan/zoom so component selection/drag stays usable. */
   const [mapTransformBlockInfra, setMapTransformBlockInfra] = useState(false)
@@ -621,6 +621,7 @@ export function MapCanvas() {
 
   const startComponentDrag = useCallback(
     (e: React.PointerEvent, key: string) => {
+      if (!isAdmin) return
       const withToggleKey = e.ctrlKey || e.metaKey
       const state = useMapStore.getState()
       const alreadySelected = state.selectedComponentKeys.includes(key)
@@ -662,7 +663,7 @@ export function MapCanvas() {
       window.addEventListener('pointermove', move)
       window.addEventListener('pointerup', up)
     },
-    [clickToggleComponent, moveComponentsBy],
+    [clickToggleComponent, isAdmin, moveComponentsBy],
   )
 
   const startFacilityVertexDrag = useCallback(
@@ -2208,15 +2209,20 @@ export function MapCanvas() {
   const handleSetSelectedPlotsStatus = useCallback(
     async (status: PlotStatus) => {
       if (selectedPlotIds.length === 0) return
+      const prevPlots = useMapStore
+        .getState()
+        .map.plots.filter((p) => selectedPlotIds.includes(p.id))
       setPlotsStatus(selectedPlotIds, status)
       const nextPlots = useMapStore
         .getState()
         .map.plots.filter((p) => selectedPlotIds.includes(p.id))
       const { error } = await upsertPlotStatesFromPlots(nextPlots, activeMapId)
-      if (error) toast.error(`فشل مزامنة الحالة: ${error}`)
-      else toast.success(`تم تحديث حالة ${selectedPlotIds.length} وحدة.`)
+      if (error) {
+        for (const p of prevPlots) updatePlot(p.id, p)
+        toast.error(`فشل مزامنة الحالة: ${error}`)
+      } else toast.success(`تم تحديث حالة ${selectedPlotIds.length} وحدة.`)
     },
-    [activeMapId, selectedPlotIds, setPlotsStatus, toast],
+    [activeMapId, selectedPlotIds, setPlotsStatus, toast, updatePlot],
   )
 
   const deleteBlockRow = useCallback(

@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'sales'
+export type UserRole = 'admin' | 'sales' | 'pending'
 
 export type PlotStatusDb = 'available' | 'reserved' | 'sold' | 'employee_reserved'
 
@@ -92,6 +92,18 @@ export type Database = {
           updated_by?: string | null
           updated_at?: string
         }
+        Relationships: []
+      }
+      plot_public: {
+        Row: {
+          map_id: string
+          plot_id: string
+          status: 'available' | 'reserved' | 'sold'
+          employee_price: number | null
+          updated_at: string
+        }
+        Insert: Record<string, never>
+        Update: Record<string, never>
         Relationships: []
       }
       sales_log: {

@@ -14,6 +14,24 @@ export function stripBookingMeta(meta: Record<string, unknown> | undefined): Rec
   return next
 }
 
+/** Keeps `target` geometry but copies live status + booking meta from `live` (undo must not revert server-side sales). */
+export function overlayLivePlotState(target: MapData, live: MapData): MapData {
+  const liveById = new Map(live.plots.map((p) => [p.id, p]))
+  return {
+    ...target,
+    plots: target.plots.map((p) => {
+      const l = liveById.get(p.id)
+      if (!l) return p
+      const meta = stripBookingMeta(p.meta as Record<string, unknown> | undefined)
+      const liveMeta = (l.meta ?? {}) as Record<string, unknown>
+      for (const k of BOOKING_META_KEYS) {
+        if (liveMeta[k] !== undefined) meta[k] = liveMeta[k]
+      }
+      return { ...p, status: l.status, meta: Object.keys(meta).length ? meta : undefined }
+    }),
+  }
+}
+
 /** Map document stored in `maps.data` — plots neutral (available, no booking meta). */
 export function mapDataForDesignStorage(map: MapData): MapData {
   return {

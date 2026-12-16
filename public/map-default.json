@@ -13,12 +13,10 @@
         "row": 0,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "23",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -46,12 +44,10 @@
         "row": 0,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "08",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -79,12 +75,10 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "22",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -112,12 +106,10 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -145,12 +137,10 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "21",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -178,12 +168,10 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -211,12 +199,10 @@
         "row": 3,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "20",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -244,12 +230,10 @@
         "row": 3,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "11",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -277,12 +261,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -310,12 +292,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "12",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -343,12 +323,10 @@
         "row": 5,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -376,12 +354,10 @@
         "row": 5,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -409,12 +385,10 @@
         "row": 6,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -442,12 +416,10 @@
         "row": 6,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "14",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -475,12 +447,10 @@
         "row": 7,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -508,9 +478,7 @@
         "row": 0,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "48",
       "status": "available",
@@ -541,12 +509,10 @@
         "row": 0,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "01",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -574,12 +540,10 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "47",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -607,12 +571,10 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -640,12 +602,10 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "46",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -673,12 +633,10 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -706,12 +664,10 @@
         "row": 3,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "45",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -739,12 +695,10 @@
         "row": 3,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -772,12 +726,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "44",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -805,12 +757,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -838,12 +788,10 @@
         "row": 5,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "43",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -871,12 +819,10 @@
         "row": 5,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "06",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -904,12 +850,10 @@
         "row": 6,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "42",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -937,12 +881,10 @@
         "row": 6,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "07",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -970,12 +912,10 @@
         "row": 7,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "41",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -1003,12 +943,10 @@
         "row": 7,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "08",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -1036,12 +974,10 @@
         "row": 8,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "40",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -1069,12 +1005,10 @@
         "row": 8,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -1102,12 +1036,10 @@
         "row": 9,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "39",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -1135,12 +1067,10 @@
         "row": 9,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -1168,12 +1098,10 @@
         "row": 10,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "38",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -1201,12 +1129,10 @@
         "row": 10,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "A7",
       "polygon": [
         {
@@ -1234,12 +1160,10 @@
         "row": 0,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "36",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1267,12 +1191,10 @@
         "row": 0,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1300,12 +1222,10 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "35",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1333,12 +1253,10 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1366,12 +1284,10 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "34",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1399,9 +1315,7 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "15",
       "status": "available",
@@ -1432,12 +1346,10 @@
         "row": 3,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "33",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1465,12 +1377,10 @@
         "row": 3,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1498,12 +1408,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "32",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1531,12 +1439,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1564,12 +1470,10 @@
         "row": 5,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "31.",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1597,12 +1501,10 @@
         "row": 5,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1630,13 +1532,10 @@
         "row": 6,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000,
-        "customerName": "علي مكي "
+        "unitType": "عادي"
       },
       "number": "30",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1664,12 +1563,10 @@
         "row": 6,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1697,12 +1594,10 @@
         "row": 7,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "29",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1730,12 +1625,10 @@
         "row": 7,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "20",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1763,12 +1656,10 @@
         "row": 8,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "28",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1796,9 +1687,7 @@
         "row": 8,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "21",
       "status": "available",
@@ -1829,12 +1718,10 @@
         "row": 9,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "27",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1862,12 +1749,10 @@
         "row": 9,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "22",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1895,12 +1780,10 @@
         "row": 10,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "26",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1928,12 +1811,10 @@
         "row": 10,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "23",
-      "status": "sold",
+      "status": "available",
       "blockId": "A4",
       "polygon": [
         {
@@ -1961,9 +1842,7 @@
         "row": 11,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "25",
       "status": "available",
@@ -1994,9 +1873,7 @@
         "row": 11,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "24",
       "status": "available",
@@ -2027,12 +1904,10 @@
         "row": 0,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "38",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2060,12 +1935,10 @@
         "row": 0,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2093,9 +1966,7 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "37",
       "status": "available",
@@ -2126,12 +1997,10 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2159,12 +2028,10 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "36",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2192,12 +2059,10 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "15",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2225,12 +2090,10 @@
         "row": 3,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "35",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2258,12 +2121,10 @@
         "row": 3,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2291,12 +2152,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "34",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2324,12 +2183,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2357,12 +2214,10 @@
         "row": 5,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "33",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2390,12 +2245,10 @@
         "row": 5,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2423,12 +2276,10 @@
         "row": 6,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "32",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2456,12 +2307,10 @@
         "row": 6,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "19",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2489,12 +2338,10 @@
         "row": 7,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "31",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2522,12 +2369,10 @@
         "row": 7,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "20",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2555,12 +2400,10 @@
         "row": 8,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "30",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2588,12 +2431,10 @@
         "row": 8,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "21",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2621,12 +2462,10 @@
         "row": 9,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "29",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2654,12 +2493,10 @@
         "row": 9,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "22",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2687,12 +2524,10 @@
         "row": 10,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "28",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2720,12 +2555,10 @@
         "row": 10,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "23",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2753,12 +2586,10 @@
         "row": 11,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "27",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2786,12 +2617,10 @@
         "row": 11,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "24",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2819,12 +2648,10 @@
         "row": 12,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "26",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2852,12 +2679,10 @@
         "row": 12,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "25",
-      "status": "sold",
+      "status": "available",
       "blockId": "A3",
       "polygon": [
         {
@@ -2885,12 +2710,10 @@
         "row": 0,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "22",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -2918,12 +2741,10 @@
         "row": 0,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "01",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -2951,12 +2772,10 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "21",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -2984,12 +2803,10 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3017,12 +2834,10 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "20",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3050,12 +2865,10 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3083,12 +2896,10 @@
         "row": 3,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3116,12 +2927,10 @@
         "row": 3,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3149,12 +2958,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3182,12 +2989,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3215,12 +3020,10 @@
         "row": 5,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3248,12 +3051,10 @@
         "row": 5,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "06",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3281,12 +3082,10 @@
         "row": 6,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3314,12 +3113,10 @@
         "row": 6,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "07",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3347,12 +3144,10 @@
         "row": 7,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "15",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3380,12 +3175,10 @@
         "row": 7,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "08",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3413,12 +3206,10 @@
         "row": 8,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3446,12 +3237,10 @@
         "row": 8,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3479,12 +3268,10 @@
         "row": 9,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3512,12 +3299,10 @@
         "row": 9,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3545,12 +3330,10 @@
         "row": 10,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "12",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3578,12 +3361,10 @@
         "row": 10,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "A2",
       "polygon": [
         {
@@ -3611,12 +3392,10 @@
         "row": 0,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "22",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -3644,12 +3423,10 @@
         "row": 0,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "01",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -3677,12 +3454,10 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "21",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -3710,12 +3485,10 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -3743,12 +3516,10 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "20",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -3776,12 +3547,10 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -3809,12 +3578,10 @@
         "row": 3,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -3842,12 +3609,10 @@
         "row": 3,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -3875,12 +3640,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -3908,12 +3671,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -3941,12 +3702,10 @@
         "row": 5,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -3974,12 +3733,10 @@
         "row": 5,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "06",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -4007,12 +3764,10 @@
         "row": 6,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -4040,12 +3795,10 @@
         "row": 6,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "07",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -4073,12 +3826,10 @@
         "row": 7,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "15",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -4106,12 +3857,10 @@
         "row": 7,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "08",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -4139,12 +3888,10 @@
         "row": 8,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -4172,12 +3919,10 @@
         "row": 8,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -4205,12 +3950,10 @@
         "row": 9,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -4238,12 +3981,10 @@
         "row": 9,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -4271,12 +4012,10 @@
         "row": 10,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "12",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -4304,12 +4043,10 @@
         "row": 10,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "A1",
       "polygon": [
         {
@@ -4337,12 +4074,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "07",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4370,12 +4105,10 @@
         "row": 0,
         "area": 220,
         "category": "B",
-        "unitType": "ركن",
-        "price": 252999999.99999997,
-        "employeePrice": 252999999.99999997
+        "unitType": "ركن"
       },
       "number": "08",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4403,12 +4136,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "06",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4436,12 +4167,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4469,12 +4198,10 @@
         "row": 2,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4502,12 +4229,10 @@
         "row": 2,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4535,12 +4260,10 @@
         "row": 3,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4568,12 +4291,10 @@
         "row": 3,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4601,12 +4322,10 @@
         "row": 4,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4634,12 +4353,10 @@
         "row": 4,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "12",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4667,12 +4384,10 @@
         "row": 5,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4700,12 +4415,10 @@
         "row": 5,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4733,12 +4446,10 @@
         "row": 6,
         "area": 220,
         "category": "B",
-        "unitType": "ركن",
-        "price": 252999999.99999997,
-        "employeePrice": 252999999.99999997
+        "unitType": "ركن"
       },
       "number": "01",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4766,12 +4477,10 @@
         "row": 6,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "B1",
       "polygon": [
         {
@@ -4799,12 +4508,10 @@
         "row": 0,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "50",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -4832,9 +4539,7 @@
         "row": 0,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "01",
       "status": "available",
@@ -4865,12 +4570,10 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "49",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -4898,12 +4601,10 @@
         "row": 1,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -4931,12 +4632,10 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "48",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -4964,12 +4663,10 @@
         "row": 2,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -4997,12 +4694,10 @@
         "row": 3,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "47",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5030,12 +4725,10 @@
         "row": 3,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5063,12 +4756,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "46",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5096,12 +4787,10 @@
         "row": 4,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5129,12 +4818,10 @@
         "row": 5,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "45",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5162,12 +4849,10 @@
         "row": 5,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "06",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5195,12 +4880,10 @@
         "row": 6,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "44",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5228,12 +4911,10 @@
         "row": 6,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "07",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5261,9 +4942,7 @@
         "row": 7,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "43",
       "status": "available",
@@ -5294,9 +4973,7 @@
         "row": 7,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "08",
       "status": "available",
@@ -5327,12 +5004,10 @@
         "row": 8,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "42",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5360,12 +5035,10 @@
         "row": 8,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5393,9 +5066,7 @@
         "row": 9,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "41",
       "status": "available",
@@ -5426,12 +5097,10 @@
         "row": 9,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5459,12 +5128,10 @@
         "row": 10,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "40",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5492,12 +5159,10 @@
         "row": 10,
         "area": 220,
         "category": "A",
-        "unitType": "ركن",
-        "price": 287500000,
-        "employeePrice": 287500000
+        "unitType": "ركن"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5525,12 +5190,10 @@
         "row": 11,
         "area": 200,
         "category": "A",
-        "unitType": "عادي",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "unitType": "عادي"
       },
       "number": "39",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -5558,9 +5221,7 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "01",
       "status": "available",
@@ -5591,12 +5252,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -5624,12 +5283,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -5657,9 +5314,7 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "04",
       "status": "available",
@@ -5690,12 +5345,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -5723,12 +5376,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "06",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -5756,12 +5407,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "07",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -5789,12 +5438,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "08",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -5822,12 +5469,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -5855,12 +5500,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -5888,12 +5531,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -5921,12 +5562,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "12",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -5954,12 +5593,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -5987,12 +5624,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6020,12 +5655,10 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "28",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6053,12 +5686,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "27",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6086,12 +5717,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "26",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6119,12 +5748,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "25",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6152,12 +5779,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "24",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6185,12 +5810,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "23",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6218,12 +5841,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "22",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6251,12 +5872,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "21",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6284,9 +5903,7 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "20",
       "status": "available",
@@ -6317,12 +5934,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6350,12 +5965,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6383,12 +5996,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6416,12 +6027,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6449,12 +6058,10 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "15",
-      "status": "sold",
+      "status": "available",
       "blockId": "C9",
       "polygon": [
         {
@@ -6482,12 +6089,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "01",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -6515,12 +6120,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -6548,12 +6151,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -6581,12 +6182,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -6614,12 +6213,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -6647,9 +6244,7 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "06",
       "status": "available",
@@ -6680,9 +6275,7 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "07",
       "status": "available",
@@ -6713,12 +6306,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "08",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -6746,12 +6337,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -6779,12 +6368,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -6812,12 +6399,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -6845,12 +6430,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "12",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -6878,12 +6461,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -6911,12 +6492,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -6944,12 +6523,10 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "28",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -6977,12 +6554,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "27",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -7010,12 +6585,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "26",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -7043,12 +6616,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "25",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -7076,12 +6647,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "24",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -7109,12 +6678,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "23",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -7142,12 +6709,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "22",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -7175,12 +6740,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "21",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -7208,12 +6771,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "20",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -7241,12 +6802,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -7274,12 +6833,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -7307,12 +6864,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -7340,12 +6895,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -7373,12 +6926,10 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "15",
-      "status": "sold",
+      "status": "available",
       "blockId": "C8",
       "polygon": [
         {
@@ -7406,12 +6957,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "01",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7439,12 +6988,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7472,12 +7019,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7505,12 +7050,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7538,12 +7081,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7571,12 +7112,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "06",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7604,12 +7143,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "07",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7637,12 +7174,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "08",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7670,12 +7205,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7703,12 +7236,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7736,12 +7267,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7769,12 +7298,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "12",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7802,12 +7329,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7835,12 +7360,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7868,9 +7391,7 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "28",
       "status": "available",
@@ -7901,12 +7422,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "27",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7934,12 +7453,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "26",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -7967,12 +7484,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "25",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -8000,12 +7515,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "24",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -8033,12 +7546,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "23",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -8066,12 +7577,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "22",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -8099,12 +7608,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "21",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -8132,12 +7639,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "20",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -8165,12 +7670,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -8198,12 +7701,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -8231,12 +7732,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -8264,12 +7763,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -8297,12 +7794,10 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "15",
-      "status": "sold",
+      "status": "available",
       "blockId": "C7",
       "polygon": [
         {
@@ -8330,12 +7825,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "01",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8363,12 +7856,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8396,12 +7887,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8429,12 +7918,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8462,12 +7949,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8495,12 +7980,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "06",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8528,12 +8011,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "07",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8561,12 +8042,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "08",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8594,12 +8073,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8627,12 +8104,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8660,12 +8135,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8693,12 +8166,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "12",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8726,12 +8197,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8759,12 +8228,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8792,12 +8259,10 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "28",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8825,12 +8290,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "27",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8858,12 +8321,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "26",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8891,12 +8352,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "25",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8924,12 +8383,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "24",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8957,12 +8414,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "23",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -8990,12 +8445,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "22",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -9023,12 +8476,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "21",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -9056,12 +8507,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "20",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -9089,12 +8538,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -9122,12 +8569,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -9155,12 +8600,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -9188,12 +8631,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -9221,12 +8662,10 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "15",
-      "status": "sold",
+      "status": "available",
       "blockId": "C6",
       "polygon": [
         {
@@ -9254,12 +8693,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "01",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9287,12 +8724,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9320,12 +8755,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9353,12 +8786,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9386,12 +8817,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9419,12 +8848,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "06",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9452,12 +8879,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "07",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9485,12 +8910,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "08",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9518,12 +8941,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9551,12 +8972,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9584,12 +9003,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9617,12 +9034,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "12",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9650,12 +9065,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9683,12 +9096,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9716,12 +9127,10 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "28",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9749,12 +9158,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "27",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9782,12 +9189,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "26",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9815,12 +9220,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "25",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9848,12 +9251,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "24",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9881,12 +9282,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "23",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9914,12 +9313,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "22",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9947,12 +9344,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "21",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -9980,12 +9375,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "20",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -10013,12 +9406,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -10046,12 +9437,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -10079,12 +9468,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -10112,12 +9499,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -10145,12 +9530,10 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "15",
-      "status": "sold",
+      "status": "available",
       "blockId": "C5",
       "polygon": [
         {
@@ -10178,12 +9561,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "01",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10211,12 +9592,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10244,12 +9623,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10277,12 +9654,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10310,12 +9685,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10343,12 +9716,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "06",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10376,12 +9747,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "07",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10409,12 +9778,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "08",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10442,12 +9809,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "09",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10475,12 +9840,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "40",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10508,12 +9871,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "39",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10541,12 +9902,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "38",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10574,12 +9933,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "37",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10607,12 +9964,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "36",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10640,12 +9995,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "35",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10673,12 +10026,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "34",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10706,12 +10057,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "33",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10739,12 +10088,10 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "32",
-      "status": "sold",
+      "status": "available",
       "blockId": "C4",
       "polygon": [
         {
@@ -10772,13 +10119,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000,
-        "customerName": "شيماء عبدالرزاق "
+        "unitType": "عادي"
       },
       "number": "01",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -10806,12 +10150,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -10839,12 +10181,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -10872,12 +10212,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -10905,9 +10243,7 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "05",
       "status": "available",
@@ -10938,9 +10274,7 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "06",
       "status": "available",
@@ -10971,12 +10305,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "07",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11004,12 +10336,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "08",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11037,12 +10367,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11070,12 +10398,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11103,12 +10429,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11136,12 +10460,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "12",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11169,9 +10491,7 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "40",
       "status": "available",
@@ -11202,12 +10522,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "39",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11235,12 +10553,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "38",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11268,12 +10584,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "37",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11301,12 +10615,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "36",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11334,12 +10646,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "35",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11367,12 +10677,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "34",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11400,12 +10708,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "33",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11433,12 +10739,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "32",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11466,12 +10770,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "31",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11499,12 +10801,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "30",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11532,12 +10832,10 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "29",
-      "status": "sold",
+      "status": "available",
       "blockId": "C3",
       "polygon": [
         {
@@ -11565,12 +10863,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -11598,12 +10894,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -11631,12 +10925,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "12",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -11664,12 +10956,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -11697,12 +10987,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -11730,12 +11018,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "15",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -11763,12 +11049,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -11796,12 +11080,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -11829,12 +11111,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -11862,12 +11142,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -11895,12 +11173,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "20",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -11928,12 +11204,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "31",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -11961,12 +11235,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "30",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -11994,12 +11266,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "29",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -12027,12 +11297,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "28",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -12060,12 +11328,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "27",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -12093,9 +11359,7 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "26",
       "status": "available",
@@ -12126,12 +11390,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "25",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -12159,12 +11421,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "24",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -12192,12 +11452,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "23",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -12225,12 +11483,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "22",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -12258,12 +11514,10 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "21",
-      "status": "sold",
+      "status": "available",
       "blockId": "C2",
       "polygon": [
         {
@@ -12291,12 +11545,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12324,12 +11576,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12357,12 +11607,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "15",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12390,12 +11638,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12423,12 +11669,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12456,12 +11700,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12489,12 +11731,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12522,12 +11762,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "20",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12555,12 +11793,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "28",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12588,12 +11824,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "27",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12621,12 +11855,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "26",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12654,12 +11886,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "25",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12687,12 +11917,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "24",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12720,12 +11948,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "23",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12753,12 +11979,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "22",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12786,12 +12010,10 @@
         "row": 1,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "21",
-      "status": "sold",
+      "status": "available",
       "blockId": "C1",
       "polygon": [
         {
@@ -12819,12 +12041,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "20",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -12852,12 +12072,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "21",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -12885,12 +12103,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "22",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -12918,12 +12134,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "23",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -12951,12 +12165,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "24",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -12984,12 +12196,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "25",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13017,12 +12227,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "26",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13050,12 +12258,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "27",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13083,12 +12289,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "28",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13116,12 +12320,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "29",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13149,12 +12351,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "30",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13182,12 +12382,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "31",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13215,12 +12413,10 @@
         "row": 0,
         "area": 220,
         "category": "B",
-        "unitType": "ركن",
-        "price": 252999999.99999997,
-        "employeePrice": 252999999.99999997
+        "unitType": "ركن"
       },
       "number": "32",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13248,12 +12444,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13281,12 +12475,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13314,12 +12506,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13347,12 +12537,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13380,12 +12568,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "15",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13413,12 +12599,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13446,12 +12630,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13479,12 +12661,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "12",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13512,12 +12692,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13545,12 +12723,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13578,12 +12754,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13611,12 +12785,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "08",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13644,12 +12816,10 @@
         "row": 1,
         "area": 220,
         "category": "B",
-        "unitType": "ركن",
-        "price": 252999999.99999997,
-        "employeePrice": 252999999.99999997
+        "unitType": "ركن"
       },
       "number": "07",
-      "status": "sold",
+      "status": "available",
       "blockId": "B2",
       "polygon": [
         {
@@ -13677,9 +12847,7 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "21",
       "status": "available",
@@ -13710,12 +12878,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "22",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -13743,12 +12909,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "23",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -13776,12 +12940,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "24",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -13809,12 +12971,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "25",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -13842,12 +13002,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "26",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -13875,12 +13033,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "27",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -13908,12 +13064,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "28",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -13941,13 +13095,10 @@
         "row": 0,
         "area": 220,
         "category": "B",
-        "unitType": "ركن",
-        "price": 252999999.99999997,
-        "employeePrice": 252999999.99999997,
-        "customerName": "محمد الهادي باقر "
+        "unitType": "ركن"
       },
       "number": "29",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -13975,12 +13126,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "20",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -14008,12 +13157,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -14041,12 +13188,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -14074,12 +13219,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "17",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -14107,12 +13250,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "16",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -14140,12 +13281,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "15",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -14173,12 +13312,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "14",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -14206,12 +13343,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "sold",
+      "status": "available",
       "blockId": "B3",
       "polygon": [
         {
@@ -14239,9 +13374,7 @@
         "row": 1,
         "area": 220,
         "category": "B",
-        "unitType": "ركن",
-        "price": 252999999.99999997,
-        "employeePrice": 252999999.99999997
+        "unitType": "ركن"
       },
       "number": "12",
       "status": "available",
@@ -14272,12 +13405,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "33",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14305,12 +13436,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "34",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14338,12 +13467,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "35",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14371,12 +13498,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "36",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14404,12 +13529,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "37",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14437,12 +13560,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "38",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14470,12 +13591,10 @@
         "row": 0,
         "area": 220,
         "category": "B",
-        "unitType": "ركن",
-        "price": 252999999.99999997,
-        "employeePrice": 252999999.99999997
+        "unitType": "ركن"
       },
       "number": "39",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14503,12 +13622,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "06",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14536,12 +13653,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14569,12 +13684,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14602,12 +13715,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14635,12 +13746,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14668,12 +13777,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "01",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14701,13 +13808,10 @@
         "row": 1,
         "area": 220,
         "category": "B",
-        "unitType": "ركن",
-        "price": 252999999.99999997,
-        "employeePrice": 252999999.99999997,
-        "customerName": "استاذ لؤي"
+        "unitType": "ركن"
       },
       "number": "40",
-      "status": "sold",
+      "status": "available",
       "blockId": "B4",
       "polygon": [
         {
@@ -14735,13 +13839,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000,
-        "customerName": "د.هناء حسين محمد"
+        "unitType": "عادي"
       },
       "number": "30",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -14769,12 +13870,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "31",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -14802,12 +13901,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "32",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -14835,12 +13932,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "33",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -14868,12 +13963,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "34",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -14901,12 +13994,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "35",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -14934,12 +14025,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "36",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -14967,12 +14056,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "37",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15000,12 +14087,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "38",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15033,12 +14118,10 @@
         "row": 0,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "39",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15066,14 +14149,10 @@
         "row": 0,
         "area": 220,
         "category": "B",
-        "unitType": "ركن",
-        "price": 252999999.99999997,
-        "employeePrice": 252999999.99999997,
-        "customerName": "وسام جاسم ",
-        "note": "تحويل من محمد مسير الى وسام جاسم "
+        "unitType": "ركن"
       },
       "number": "40",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15101,12 +14180,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "11",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15134,12 +14211,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15167,12 +14242,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15200,12 +14273,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "08",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15233,12 +14304,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "07",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15266,12 +14335,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "06",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15299,12 +14366,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15332,12 +14397,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15365,12 +14428,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15398,12 +14459,10 @@
         "row": 1,
         "area": 200,
         "category": "B",
-        "unitType": "عادي",
-        "price": 220000000,
-        "employeePrice": 220000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15431,12 +14490,10 @@
         "row": 1,
         "area": 220,
         "category": "B",
-        "unitType": "ركن",
-        "price": 252999999.99999997,
-        "employeePrice": 252999999.99999997
+        "unitType": "ركن"
       },
       "number": "01",
-      "status": "sold",
+      "status": "available",
       "blockId": "B5",
       "polygon": [
         {
@@ -15464,12 +14521,10 @@
         "row": 0,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "34",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15497,12 +14552,10 @@
         "row": 0,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "01",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15530,12 +14583,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "33",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15563,12 +14614,10 @@
         "row": 1,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "02",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15596,12 +14645,10 @@
         "row": 2,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "32",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15629,12 +14676,10 @@
         "row": 2,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "03",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15662,12 +14707,10 @@
         "row": 3,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "31",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15695,12 +14738,10 @@
         "row": 3,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "04",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15728,12 +14769,10 @@
         "row": 4,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "30",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15761,12 +14800,10 @@
         "row": 4,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "05",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15794,12 +14831,10 @@
         "row": 5,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "29",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15827,12 +14862,10 @@
         "row": 5,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "06",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15860,12 +14893,10 @@
         "row": 6,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "28",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15893,12 +14924,10 @@
         "row": 6,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "07",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15926,12 +14955,10 @@
         "row": 7,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "27",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15959,12 +14986,10 @@
         "row": 7,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "08",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -15992,12 +15017,10 @@
         "row": 8,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "26",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16025,12 +15048,10 @@
         "row": 8,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "09",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16058,12 +15079,10 @@
         "row": 9,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "25",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16091,12 +15110,10 @@
         "row": 9,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "10",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16124,12 +15141,10 @@
         "row": 10,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "24",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16157,12 +15172,10 @@
         "row": 10,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "11",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16190,12 +15203,10 @@
         "row": 11,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "23",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16223,12 +15234,10 @@
         "row": 11,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "12",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16256,12 +15265,10 @@
         "row": 12,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "22",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16289,12 +15296,10 @@
         "row": 12,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "13",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16322,12 +15327,10 @@
         "row": 13,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "21",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16355,12 +15358,10 @@
         "row": 13,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "14",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16388,12 +15389,10 @@
         "row": 14,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "20",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16421,12 +15420,10 @@
         "row": 14,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "15",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16454,12 +15451,10 @@
         "row": 15,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "19",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16487,12 +15482,10 @@
         "row": 15,
         "area": 220,
         "category": "C",
-        "unitType": "ركن",
-        "price": 206999999.99999997,
-        "employeePrice": 206999999.99999997
+        "unitType": "ركن"
       },
       "number": "16",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16520,12 +15513,10 @@
         "row": 16,
         "area": 200,
         "category": "C",
-        "unitType": "عادي",
-        "price": 180000000,
-        "employeePrice": 180000000
+        "unitType": "عادي"
       },
       "number": "18",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16553,7 +15544,7 @@
         "row": 7
       },
       "number": "15",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A6",
       "polygon": [
         {
@@ -16578,9 +15569,7 @@
       "id": "plot-moyz0yhn-mszy",
       "meta": {
         "col": 0,
-        "row": 11,
-        "price": 670000000,
-        "employeePrice": 690000000
+        "row": 11
       },
       "number": "37",
       "status": "available",
@@ -16608,9 +15597,7 @@
       "id": "plot-moyz112h-3vve",
       "meta": {
         "col": 1,
-        "row": 11,
-        "price": 670000000,
-        "employeePrice": 690000000
+        "row": 11
       },
       "number": "12",
       "status": "available",
@@ -16641,7 +15628,7 @@
         "row": 11
       },
       "number": "12",
-      "status": "sold",
+      "status": "available",
       "blockId": "A5",
       "polygon": [
         {
@@ -16669,7 +15656,7 @@
         "row": 16
       },
       "number": "17",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "C10",
       "polygon": [
         {
@@ -16696,12 +15683,10 @@
         "col": 1,
         "row": 0,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "01",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {
@@ -16728,12 +15713,10 @@
         "col": 1,
         "row": 1,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "02",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {
@@ -16760,12 +15743,10 @@
         "col": 1,
         "row": 2,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "03",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {
@@ -16792,12 +15773,10 @@
         "col": 1,
         "row": 3,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "04",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {
@@ -16824,12 +15803,10 @@
         "col": 1,
         "row": 4,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "05",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {
@@ -16856,12 +15833,10 @@
         "col": 1,
         "row": 5,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "06",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {
@@ -16888,12 +15863,10 @@
         "col": 1,
         "row": 6,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "07",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {
@@ -16920,12 +15893,10 @@
         "col": 0,
         "row": 0,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "30",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {
@@ -16952,12 +15923,10 @@
         "col": 0,
         "row": 1,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "29",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {
@@ -16984,12 +15953,10 @@
         "col": 0,
         "row": 2,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "28",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {
@@ -17016,12 +15983,10 @@
         "col": 0,
         "row": 3,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "27",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {
@@ -17048,12 +16013,10 @@
         "col": 0,
         "row": 4,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "26",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {
@@ -17080,12 +16043,10 @@
         "col": 0,
         "row": 5,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "25",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {
@@ -17112,12 +16073,10 @@
         "col": 0,
         "row": 6,
         "area": 200,
-        "category": "A",
-        "price": 250000000,
-        "employeePrice": 250000000
+        "category": "A"
       },
       "number": "24",
-      "status": "employee_reserved",
+      "status": "available",
       "blockId": "A8",
       "polygon": [
         {

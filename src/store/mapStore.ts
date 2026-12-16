@@ -38,7 +38,7 @@ import {
   subscribePlotStateRealtime,
 } from '../lib/mapRemote'
 import type { PlotStateRow } from '../utils/mapSupabaseSync'
-import { mergePlotStateIntoMap, stripBookingMeta } from '../utils/mapSupabaseSync'
+import { mergePlotStateIntoMap, overlayLivePlotState, stripBookingMeta } from '../utils/mapSupabaseSync'
 
 /** After grid resize, recompute each plot polygon so cell size matches the block quad (fixes stretched/misaligned units). */
 function remapPlotsToBlockGrid(plots: Plot[], blockId: string, quad: Point[], rows: number, cols: number): Plot[] {
@@ -370,9 +370,13 @@ let unsubPlotRealtime: (() => void) | null = null
 function applyPlotStateRowToStore(row: PlotStateRow) {
   if (getPlotRealtimePreviewMode()) return
   if (row.map_id !== useMapStore.getState().activeMapId) return
+  // Remote state is not a local edit: keep it out of undo history.
+  historyPaused = true
   useMapStore.setState((s) => ({
     map: mergePlotStateIntoMap(s.map, [row]),
   }))
+  historyPaused = false
+  lastMapSnapshot = useMapStore.getState().map
 }
 
 function subscribePlotRealtimeForZone(mapId: MapZoneId) {
@@ -1141,9 +1145,10 @@ useMapStore.setState({
     const prev = undoStack.pop()
     if (!prev) return
     redoStack.push(cloneMap(state.map))
+    const restored = overlayLivePlotState(cloneMap(prev), state.map)
     historyPaused = true
     useMapStore.setState({
-      map: cloneMap(prev),
+      map: restored,
       canUndo: undoStack.length > 0,
       canRedo: redoStack.length > 0,
       selectedComponentKeys: [],
@@ -1152,7 +1157,7 @@ useMapStore.setState({
       hoveredPlotId: null,
       drawing: { mode: 'idle' },
     })
-    lastMapSnapshot = cloneMap(prev)
+    lastMapSnapshot = cloneMap(restored)
     historyPaused = false
   },
   redo: () => {
@@ -1161,9 +1166,10 @@ useMapStore.setState({
     const next = redoStack.pop()
     if (!next) return
     undoStack.push(cloneMap(state.map))
+    const restored = overlayLivePlotState(cloneMap(next), state.map)
     historyPaused = true
     useMapStore.setState({
-      map: cloneMap(next),
+      map: restored,
       canUndo: undoStack.length > 0,
       canRedo: redoStack.length > 0,
       selectedComponentKeys: [],
@@ -1172,19 +1178,19 @@ useMapStore.setState({
       hoveredPlotId: null,
       drawing: { mode: 'idle' },
     })
-    lastMapSnapshot = cloneMap(next)
+    lastMapSnapshot = cloneMap(restored)
     historyPaused = false
   },
 })
 
 let lastMapSnapshot = cloneMap(useMapStore.getState().map)
-useMapStore.subscribe((state) => {
+useMapStore.subscribe((state, prev) => {
+  // Store updates are immutable, so a reference check skips hover/selection/viewport changes cheaply.
+  if (state.map === prev.map) return
   if (!isSupabaseConfigured()) {
     writeStoredMap(mapWorkingStorageKey(state.activeMapId), state.map)
   }
   if (historyPaused) return
-  const changed = JSON.stringify(state.map) !== JSON.stringify(lastMapSnapshot)
-  if (!changed) return
   undoStack.push(cloneMap(lastMapSnapshot))
   if (undoStack.length > HISTORY_LIMIT) undoStack = undoStack.slice(undoStack.length - HISTORY_LIMIT)
   redoStack = []

@@ -28,7 +28,7 @@ import {
   EyeOff,
 } from 'lucide-react';
 import { Unit, UnitStatus, Block } from './types';
-import type { PlotStatus } from './types/map';
+import type { Plot, PlotStatus } from './types/map';
 import { isUnitAvailableForSales, unitStatusDetailAr, unitStatusLabelAr } from './utils/plotStatus';
 import type { MapData } from './types/map';
 import { legacyBlocksFromMapData, enrichMapDataFromCategoryConfigs, applyCategoryConfigsToMap } from './utils/legacyBlocksFromMap';
@@ -43,7 +43,7 @@ import { useMapStore, bootstrapPublicMap } from './store/mapStore';
 import { MAP_ZONES, getZoneConfig, type MapZoneId } from './config/zones';
 import { useAuth } from './lib/auth';
 import { getSupabase, isSupabaseConfigured } from './lib/supabase';
-import { publishDesignRemote, upsertPlotStateFromPlot, reseedPlotStateRemote } from './lib/mapRemote';
+import { publishDesignRemote, upsertPlotStateFromPlot, upsertPlotPricesRemote, setPlotStateViewerIsAdmin } from './lib/mapRemote';
 import { createEmployee, updateEmployee, deleteEmployee } from './lib/employees';
 import type { Database } from './lib/database.types';
 import type { UserRole } from './lib/database.types';
@@ -324,6 +324,8 @@ export default function App() {
   }, [activeMapId, reservationDuration, manualCollectionRate])
 
   useEffect(() => {
+    // Role is known here (RequireAuth gates App on a loaded profile).
+    setPlotStateViewerIsAdmin(isAdmin)
     void bootstrapPublicMap()
   }, [])
 
@@ -336,7 +338,7 @@ export default function App() {
 
   useEffect(() => {
     const supabase = getSupabase()
-    if (!supabase) return
+    if (!supabase || !isAdmin) return
 
     void supabase
       .from('sales_log')
@@ -364,7 +366,7 @@ export default function App() {
     return () => {
       void supabase.removeChannel(ch)
     }
-  }, [activeMapId])
+  }, [activeMapId, isAdmin])
 
   const reloadTeamProfiles = React.useCallback(async () => {
     const supabase = getSupabase()
@@ -414,43 +416,44 @@ export default function App() {
     };
   }, [data]);
 
-  const updateUnitPrice = async (unitId: string, newPrice: number) => {
-    updateMapPlot(unitId, { meta: { ...(mapData.plots.find((p) => p.id === unitId)?.meta ?? {}), price: newPrice } })
-    const plot = useMapStore.getState().map.plots.find((p) => p.id === unitId)
-    if (plot) await upsertPlotStateFromPlot(plot, activeMapId)
+  /** Optimistic plot update + server write; rolls back and reports if the write fails. */
+  const persistPlotPatch = async (unitId: string, makePatch: (plot: Plot) => Partial<Plot>) => {
+    const prev = useMapStore.getState().map.plots.find((p) => p.id === unitId)
+    if (!prev) return
+    updateMapPlot(unitId, makePatch(prev))
+    if (!isSupabaseConfigured()) return
+    const next = useMapStore.getState().map.plots.find((p) => p.id === unitId)
+    if (!next) return
+    const { error } = await upsertPlotStateFromPlot(next, activeMapId)
+    if (error) {
+      updateMapPlot(unitId, prev)
+      toast.error(`تعذر الحفظ على الخادم: ${error}`)
+    }
   }
 
-  const updateUnitEmployeePrice = async (unitId: string, newEmployeePrice: number) => {
-    updateMapPlot(unitId, {
-      meta: { ...(mapData.plots.find((p) => p.id === unitId)?.meta ?? {}), employeePrice: newEmployeePrice },
-    })
-    const plot = useMapStore.getState().map.plots.find((p) => p.id === unitId)
-    if (plot) await upsertPlotStateFromPlot(plot, activeMapId)
-  }
+  const updateUnitPrice = (unitId: string, newPrice: number) =>
+    persistPlotPatch(unitId, (p) => ({ meta: { ...(p.meta ?? {}), price: newPrice } }))
+
+  const updateUnitEmployeePrice = (unitId: string, newEmployeePrice: number) =>
+    persistPlotPatch(unitId, (p) => ({ meta: { ...(p.meta ?? {}), employeePrice: newEmployeePrice } }))
 
   const handleBooking = async (unitId: string, status: UnitStatus, name?: string, note?: string, durationHours?: number) => {
     const reservedUntilIso =
       (status === UnitStatus.RESERVED && durationHours)
         ? new Date(Date.now() + durationHours * 60 * 60 * 1000).toISOString()
         : undefined
-    const plot = mapData.plots.find((p) => p.id === unitId)
-    if (plot) {
-      updateMapPlot(unitId, {
-        status: status as PlotStatus,
-        meta: {
-          ...(plot.meta ?? {}),
-          customerName: status !== UnitStatus.AVAILABLE ? name : undefined,
-          note: status !== UnitStatus.AVAILABLE ? note : undefined,
-          reservedAt: status === UnitStatus.RESERVED ? new Date().toISOString() : undefined,
-          reservedUntil: status === UnitStatus.RESERVED ? reservedUntilIso : undefined,
-        },
-      })
-      const next = useMapStore.getState().map.plots.find((p) => p.id === unitId)
-      if (next) await upsertPlotStateFromPlot(next, activeMapId)
-    }
-
     setBookingName('')
     setBookingNote('')
+    await persistPlotPatch(unitId, (plot) => ({
+      status: status as PlotStatus,
+      meta: {
+        ...(plot.meta ?? {}),
+        customerName: status !== UnitStatus.AVAILABLE ? name : undefined,
+        note: status !== UnitStatus.AVAILABLE ? note : undefined,
+        reservedAt: status === UnitStatus.RESERVED ? new Date().toISOString() : undefined,
+        reservedUntil: status === UnitStatus.RESERVED ? reservedUntilIso : undefined,
+      },
+    }))
   }
 
   const unitById = useMemo(() => {
@@ -515,7 +518,7 @@ export default function App() {
     if (!isSupabaseConfigured()) {
       return { plotStateError: null as string | null, designError: null as string | null }
     }
-    const plotStateResult = await reseedPlotStateRemote(map, activeMapId)
+    const plotStateResult = await upsertPlotPricesRemote(map, activeMapId)
     const designResult = await publishDesignRemote(map, activeMapId)
     const plotStateError = plotStateResult.error ?? null
     const designError = designResult.error ?? null
@@ -1047,9 +1050,9 @@ export default function App() {
                           <UserIcon size={32} />
                         </div>
                         <span
-                          className={`px-3 py-1 rounded-xl text-[10px] font-black uppercase ${user.role === 'admin' ? 'bg-amber-100 text-amber-700' : 'bg-primary/10 text-primary'}`}
+                          className={`px-3 py-1 rounded-xl text-[10px] font-black uppercase ${user.role === 'admin' ? 'bg-amber-100 text-amber-700' : user.role === 'pending' ? 'bg-slate-100 text-slate-500' : 'bg-primary/10 text-primary'}`}
                         >
-                          {user.role === 'admin' ? 'مدير' : 'مندوب'}
+                          {user.role === 'admin' ? 'مدير' : user.role === 'pending' ? 'غير مفعّل' : 'مندوب'}
                         </span>
                       </div>
                       <div>
@@ -1800,7 +1803,7 @@ export default function App() {
         title="تأكيد تغيير الصلاحية"
         message={
           pendingEmployeeUpdate
-            ? `سيتم تحديث ${pendingEmployeeUpdate.userName} وتغيير دوره إلى ${pendingEmployeeUpdate.nextRole === 'admin' ? 'مدير' : 'مندوب'}.`
+            ? `سيتم تحديث ${pendingEmployeeUpdate.userName} وتغيير دوره إلى ${pendingEmployeeUpdate.nextRole === 'admin' ? 'مدير' : pendingEmployeeUpdate.nextRole === 'pending' ? 'غير مفعّل' : 'مندوب'}.`
             : ''
         }
         confirmLabel="تأكيد التحديث"
@@ -2018,6 +2021,7 @@ function EditEmployeeModal({
           >
             <option value="sales">مندوب</option>
             <option value="admin">مدير</option>
+            <option value="pending">غير مفعّل</option>
           </select>
         </div>
         <div className="flex gap-3 pt-2">

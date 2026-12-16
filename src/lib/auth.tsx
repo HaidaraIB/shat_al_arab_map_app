@@ -210,7 +210,33 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
     return <ProfileNotReady />
   }
 
+  if (profile.role === 'pending') {
+    return <PendingActivation />
+  }
+
   return <>{children}</>
+}
+
+function PendingActivation() {
+  const { signOut } = useAuth()
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center gap-6 bg-slate-100 p-8" dir="rtl">
+      <div className="max-w-md w-full rounded-3xl border border-slate-200 bg-white p-8 shadow-xl text-center space-y-4">
+        <h1 className="text-lg font-black text-slate-900">الحساب غير مفعّل</h1>
+        <p className="text-sm text-slate-600 leading-relaxed">
+          حسابك بانتظار تفعيل المدير. تواصل مع الإدارة لتفعيل الوصول.
+        </p>
+        <button
+          type="button"
+          onClick={() => void signOut()}
+          className="rounded-xl border border-slate-200 bg-white px-5 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50"
+        >
+          تسجيل الخروج
+        </button>
+      </div>
+      <AuthChromeFooter />
+    </div>
+  )
 }
 
 function ProfileNotReady() {
